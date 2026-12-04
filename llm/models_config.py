@@ -174,6 +174,14 @@ MODELS = [
         "quantization": "q4",
     },
     {
+        "display_name": "qwen4-35b-a3b",
+        "output": "evals/qwen4_35b_a3b_q4_k_m.json",
+        "speed_benchmark_pending": True,
+        "args": ["--model", "ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M"],
+        "params_b": 35.0,
+        "quantization": "q4",
+    },
+    {
         "display_name": "muse-glimmer-30b",
         "output": "evals/muse_glimmer_30b_q4_k_m.json",
         "speed_benchmark_pending": True,
