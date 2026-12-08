@@ -1,0 +1,21 @@
+{
+  "model": "Reson8/Rumble-2-Flash",
+  "params_b": 0.5,
+  "memory_gb": 1.0,
+  "hardware": "Tesla T4 15360 MiB (FLEURS); NVIDIA GeForce RTX 4060 Laptop GPU 8188 MiB (OpenSLR)",
+  "evaluated_at": "2026-12-08T12:47:11+00:00",
+  "benchmarks": {
+    "fleurs_ca": {
+      "wer": 0.0598,
+      "cer": 0.0207,
+      "rtf": 0.1058,
+      "n": 400
+    },
+    "openslr69_ca": {
+      "wer": 0.1075,
+      "cer": 0.0443,
+      "rtf": 0.0647,
+      "n": 400
+    }
+  }
+}

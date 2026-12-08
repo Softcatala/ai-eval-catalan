@@ -112,6 +112,11 @@ MODELS = [
         "output": "evals/gemma4_e2b.json",
     },
     {
+        "label": "Reson8/Rumble-2-Flash",
+        "args": ["Reson8/Rumble-2-Flash"],
+        "output": "evals/rumble_2_flash.json",
+    },
+    {
         "label": "gpt-transcribe",
         "script": "cloud-eval.py",
         "args": ["gpt-transcribe"],
