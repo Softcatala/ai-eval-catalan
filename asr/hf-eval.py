@@ -88,7 +88,11 @@ GEMMA_MODELS = [
     "gemma-4-E2B",
 ]
 
-ALL_MODELS = OMNILINGUAL_MODELS + WHISPER_MODELS + GEMMA_MODELS
+QWEN3_ASR_MODELS = [
+    "Reson8/Rumble-2-Flash",
+]
+
+ALL_MODELS = OMNILINGUAL_MODELS + WHISPER_MODELS + GEMMA_MODELS + QWEN3_ASR_MODELS
 
 
 class ASRModel(Protocol):
@@ -225,6 +229,31 @@ class Gemma4Wrapper:
             os.unlink(tmp_path)
 
 
+class Qwen3ASRWrapper:
+    def __init__(self, model_name: str, device: str):
+        from transformers import AutoModelForMultimodalLM, AutoProcessor
+
+        self.processor = AutoProcessor.from_pretrained(model_name)
+        self.model = AutoModelForMultimodalLM.from_pretrained(
+            model_name,
+            dtype="auto",
+            device_map=device,
+        )
+        self.model_name = model_name
+        self.device = device
+
+    def transcribe(self, waveform: torch.Tensor, sample_rate: int, lang: str) -> str:
+        # Catalan is not one of the model's supported languages, so leave the
+        # language unset and keep the auto-detected transcription.
+        inputs = self.processor.apply_transcription_request(
+            audio=waveform.numpy(),
+        ).to(self.model.device, dtype=self.model.dtype)
+        outputs = self.model.generate(**inputs, max_new_tokens=512)
+        generated = outputs[:, inputs["input_ids"].shape[-1] :]
+        parsed = self.processor.decode(generated, return_format="parsed")[0]
+        return parsed.get("transcription") or ""
+
+
 def load_model(model_name: str, device: str) -> ASRModel:
     if model_name in OMNILINGUAL_MODELS:
         print(f"Loading Omnilingual ASR model: {model_name}")
@@ -235,6 +264,9 @@ def load_model(model_name: str, device: str) -> ASRModel:
     elif model_name in GEMMA_MODELS:
         print(f"Loading Gemma 4 model: {model_name}")
         return Gemma4Wrapper(model_name, device)
+    elif model_name in QWEN3_ASR_MODELS:
+        print(f"Loading Qwen3 ASR model: {model_name}")
+        return Qwen3ASRWrapper(model_name, device)
     else:
         raise ValueError(f"Unknown model: {model_name}. Available: {ALL_MODELS}")
 
@@ -413,6 +445,9 @@ def main():
             print(f"  - {m}")
         print("\nGemma 4 (audio, max 30s):")
         for m in GEMMA_MODELS:
+            print(f"  - {m}")
+        print("\nQwen3 ASR:")
+        for m in QWEN3_ASR_MODELS:
             print(f"  - {m}")
         return
 

@@ -1,6 +1,6 @@
 # ASR — Avaluació de models de reconeixement de la parla
 
-L'script `asr/hf-eval.py` mesura la taxa d'error de paraules (WER) i de caràcters (CER) sobre FLEURS i OpenSLR-69 en català. Suporta models Omnilingual ASR, Whisper i Gemma 4 amb entrada d'àudio. El script `asr/cloud-eval.py` avalua models d'API d'OpenAI i Gemini sobre els mateixos benchmarks.
+L'script `asr/hf-eval.py` mesura la taxa d'error de paraules (WER) i de caràcters (CER) sobre FLEURS i OpenSLR-69 en català. Suporta models Omnilingual ASR, Whisper, Gemma 4 i Qwen3 ASR (com Reson8 Rumble) amb entrada d'àudio. El script `asr/cloud-eval.py` avalua models d'API d'OpenAI i Gemini sobre els mateixos benchmarks.
 
 ### Instal·lació (ASR)
 
@@ -37,6 +37,7 @@ uv run python hf-eval.py --list-models
 uv run python hf-eval.py whisper-large-v3 --device cuda --output evals/whisper_large_v3.json
 uv run python hf-eval.py whisper-small --output evals/whisper_small.json
 uv run python hf-eval.py duhow/whisper-large-v3-turbo-cat --device cuda --output evals/duhow_whisper_large_v3_turbo_cat.json
+uv run python hf-eval.py Reson8/Rumble-2-Flash --device cuda --output evals/rumble_2_flash.json
 ```
 
 **Avaluar un model d'API:**
