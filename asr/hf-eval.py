@@ -88,7 +88,11 @@ GEMMA_MODELS = [
     "gemma-4-E2B",
 ]
 
-ALL_MODELS = OMNILINGUAL_MODELS + WHISPER_MODELS + GEMMA_MODELS
+COHERE_MODELS = [
+    "LzByte/cohere-transcribe-2.0-ca-v2",
+]
+
+ALL_MODELS = OMNILINGUAL_MODELS + WHISPER_MODELS + GEMMA_MODELS + COHERE_MODELS
 
 
 class ASRModel(Protocol):
@@ -149,6 +153,36 @@ class WhisperWrapper:
             generate_kwargs={"language": lang},
         )
         return result["text"] if result else ""
+
+
+class CohereTranscribeWrapper:
+    def __init__(self, model_name: str, device: str):
+        from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
+
+        torch_dtype = torch.float16 if device == "cuda" else torch.float32
+        self.processor = AutoProcessor.from_pretrained(model_name)
+        self.model = (
+            AutoModelForSpeechSeq2Seq.from_pretrained(model_name, dtype=torch_dtype)
+            .to(device)
+            .eval()
+        )
+
+    def transcribe(self, waveform: torch.Tensor, sample_rate: int, lang: str) -> str:
+        # The model detects the language automatically.
+        inputs = self.processor.apply_transcription_request(
+            waveform.numpy(),
+            sampling_rate=sample_rate,
+            language=None,
+            transcript_mode="clean",
+        )
+        inputs = inputs.to(self.model.device, dtype=self.model.dtype)
+        with torch.no_grad():
+            outputs = self.model.generate(**inputs, max_new_tokens=448)
+        return self.processor.decode(
+            outputs,
+            skip_special_tokens=True,
+            audio_chunk_index=inputs["audio_chunk_index"],
+        )[0]
 
 
 class Gemma4Wrapper:
@@ -235,6 +269,9 @@ def load_model(model_name: str, device: str) -> ASRModel:
     elif model_name in GEMMA_MODELS:
         print(f"Loading Gemma 4 model: {model_name}")
         return Gemma4Wrapper(model_name, device)
+    elif model_name in COHERE_MODELS:
+        print(f"Loading Cohere Transcribe model: {model_name}")
+        return CohereTranscribeWrapper(model_name, device)
     else:
         raise ValueError(f"Unknown model: {model_name}. Available: {ALL_MODELS}")
 
@@ -413,6 +450,9 @@ def main():
             print(f"  - {m}")
         print("\nGemma 4 (audio, max 30s):")
         for m in GEMMA_MODELS:
+            print(f"  - {m}")
+        print("\nCohere Transcribe:")
+        for m in COHERE_MODELS:
             print(f"  - {m}")
         return
 
