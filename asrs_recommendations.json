@@ -7,13 +7,13 @@
   "data": [
     {
       "priority": "Màxima precisió",
-      "recommended": "whisper-large-v3-ca-3catparla",
-      "description": "Model amb la millor qualitat, 5,9% WER"
+      "recommended": "cohere-transcribe-2.0-ca-v2",
+      "description": "Model amb la millor qualitat, 5,1% WER"
     },
     {
       "priority": "Precisió i velocitat",
-      "recommended": "whisper-large-v3-turbo",
-      "description": "Model amb qualitat 6,3% WER i 572,4% més ràpid que el primer"
+      "recommended": null,
+      "description": null
     }
   ]
 }
