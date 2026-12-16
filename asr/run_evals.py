@@ -62,6 +62,11 @@ MODELS = [
         "output": "evals/duhow_whisper_large_v3_turbo_cat.json",
     },
     {
+        "label": "LzByte/cohere-transcribe-2.0-ca-v2",
+        "args": ["LzByte/cohere-transcribe-2.0-ca-v2"],
+        "output": "evals/lzbyte_cohere_transcribe_2_0_ca_v2.json",
+    },
+    {
         "label": "omniASR_CTC_300M",
         "args": ["omniASR_CTC_300M"],
         "output": "evals/omni_ctc_300m.json",

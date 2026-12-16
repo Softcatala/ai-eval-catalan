@@ -1,0 +1,19 @@
+{
+  "model": "LzByte/cohere-transcribe-2.0-ca-v2",
+  "params_b": 2.15,
+  "memory_gb": 4.3,
+  "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+  "evaluated_at": "2026-12-16T17:44:04+00:00",
+  "benchmarks": {
+    "fleurs_ca": {
+      "wer": 0.0346,
+      "cer": 0.0128,
+      "n": 400
+    },
+    "openslr69_ca": {
+      "wer": 0.068,
+      "cer": 0.0379,
+      "n": 400
+    }
+  }
+}
