@@ -1,0 +1,19 @@
+{
+  "model": "projecte-aina/stt_ca-es_conformer_transducer_large",
+  "params_b": 0.12,
+  "memory_gb": null,
+  "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+  "evaluated_at": "2026-12-17T00:22:35+00:00",
+  "benchmarks": {
+    "fleurs_ca": {
+      "wer": 0.0529,
+      "cer": 0.0309,
+      "n": 400
+    },
+    "openslr69_ca": {
+      "wer": 0.0506,
+      "cer": 0.0181,
+      "n": 400
+    }
+  }
+}

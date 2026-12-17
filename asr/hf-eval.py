@@ -92,7 +92,13 @@ COHERE_MODELS = [
     "LzByte/cohere-transcribe-2.0-ca-v2",
 ]
 
-ALL_MODELS = OMNILINGUAL_MODELS + WHISPER_MODELS + GEMMA_MODELS + COHERE_MODELS
+NEMO_MODELS = [
+    "projecte-aina/stt_ca-es_conformer_transducer_large",
+]
+
+ALL_MODELS = (
+    OMNILINGUAL_MODELS + WHISPER_MODELS + GEMMA_MODELS + COHERE_MODELS + NEMO_MODELS
+)
 
 
 class ASRModel(Protocol):
@@ -185,6 +191,29 @@ class CohereTranscribeWrapper:
         )[0]
 
 
+class NemoWrapper:
+    def __init__(self, model_name: str, device: str):
+        from nemo.collections.asr.models import ASRModel as NemoASRModel
+
+        self.model = NemoASRModel.from_pretrained(model_name).to(device).eval()
+
+    def transcribe(self, waveform: torch.Tensor, sample_rate: int, lang: str) -> str:
+        import os
+        import tempfile
+
+        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+            tmp_path = tmp.name
+        try:
+            sf.write(tmp_path, waveform.numpy(), sample_rate)
+            result = self.model.transcribe([tmp_path], verbose=False)
+            if isinstance(result, tuple):
+                result = result[0]
+            text = result[0]
+            return text.text if hasattr(text, "text") else text
+        finally:
+            os.unlink(tmp_path)
+
+
 class Gemma4Wrapper:
     MAX_AUDIO_DURATION = 30.0
 
@@ -272,6 +301,9 @@ def load_model(model_name: str, device: str) -> ASRModel:
     elif model_name in COHERE_MODELS:
         print(f"Loading Cohere Transcribe model: {model_name}")
         return CohereTranscribeWrapper(model_name, device)
+    elif model_name in NEMO_MODELS:
+        print(f"Loading NeMo model: {model_name}")
+        return NemoWrapper(model_name, device)
     else:
         raise ValueError(f"Unknown model: {model_name}. Available: {ALL_MODELS}")
 
@@ -453,6 +485,9 @@ def main():
             print(f"  - {m}")
         print("\nCohere Transcribe:")
         for m in COHERE_MODELS:
+            print(f"  - {m}")
+        print("\nNeMo:")
+        for m in NEMO_MODELS:
             print(f"  - {m}")
         return
 

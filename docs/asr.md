@@ -37,6 +37,7 @@ uv run python hf-eval.py --list-models
 uv run python hf-eval.py whisper-large-v3 --device cuda --output evals/whisper_large_v3.json
 uv run python hf-eval.py whisper-small --output evals/whisper_small.json
 uv run python hf-eval.py duhow/whisper-large-v3-turbo-cat --device cuda --output evals/duhow_whisper_large_v3_turbo_cat.json
+uv run python hf-eval.py projecte-aina/stt_ca-es_conformer_transducer_large --device cuda --output evals/projecte_aina_stt_ca_es_conformer_transducer_large.json
 ```
 
 **Avaluar un model d'API:**
