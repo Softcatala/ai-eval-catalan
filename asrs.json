@@ -31,6 +31,19 @@
     },
     "data": [
         {
+            "model": "(*) gemini-4-carbon",
+            "repo_url": "https://ai.google.dev/gemini-api/docs/models",
+            "cloud": true,
+            "params_b": null,
+            "memory_gb": null,
+            "weighted_wer": 0.033,
+            "wer": 0.0271,
+            "cer": 0.0145,
+            "openslr_wer": 0.0388,
+            "openslr_cer": 0.0268,
+            "rtf": null
+        },
+        {
             "model": "(*) gpt-transcribe",
             "repo_url": "https://platform.openai.com/docs/models/gpt-transcribe",
             "cloud": true,
