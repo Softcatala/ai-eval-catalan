@@ -64,6 +64,7 @@ OPENAI_ASR_MODELS = [
 GEMINI_ASR_MODELS = [
     "gemini-3.8-flash",
     "gemini-3.1-pro-preview",
+    "gemini-4-carbon",
 ]
 
 ALL_MODELS = OPENAI_ASR_MODELS + GEMINI_ASR_MODELS
