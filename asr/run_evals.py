@@ -67,6 +67,11 @@ MODELS = [
         "output": "evals/lzbyte_cohere_transcribe_2_0_ca_v2.json",
     },
     {
+        "label": "projecte-aina/stt_ca-es_conformer_transducer_large",
+        "args": ["projecte-aina/stt_ca-es_conformer_transducer_large"],
+        "output": "evals/projecte_aina_stt_ca_es_conformer_transducer_large.json",
+    },
+    {
         "label": "omniASR_CTC_300M",
         "args": ["omniASR_CTC_300M"],
         "output": "evals/omni_ctc_300m.json",
