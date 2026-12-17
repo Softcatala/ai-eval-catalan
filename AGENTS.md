@@ -18,3 +18,9 @@ LLM models and `Q8_0` for JEV decision models. Dynamic quantizations such as
 `Q4_K_M`. Keep comparisons of different quantizations separate from the
 category's main benchmark. For ASR, verify and use the category's common
 quantization scheme before adding a model.
+
+# Authorship
+
+The author of every commit and pull request is the human who pushes and reviews
+the work. Do not add AI attribution (such as `Co-Authored-By` trailers or
+"Generated with" lines) to commit messages or pull request descriptions.
