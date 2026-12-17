@@ -1,0 +1,22 @@
+{
+  "model": "gemini-4-carbon",
+  "params_b": null,
+  "memory_gb": null,
+  "cloud": true,
+  "hardware": null,
+  "evaluated_at": "2026-12-17T02:47:57+00:00",
+  "benchmarks": {
+    "fleurs_ca": {
+      "wer": 0.0271,
+      "cer": 0.0145,
+      "rtf": null,
+      "n": 400
+    },
+    "openslr69_ca": {
+      "wer": 0.0388,
+      "cer": 0.0268,
+      "rtf": null,
+      "n": 400
+    }
+  }
+}

@@ -142,6 +142,13 @@ MODELS = [
         "output": "evals/gemini_3_pro_preview_asr.json",
         "needs_google_api_key": True,
     },
+    {
+        "label": "gemini-4-carbon",
+        "script": "cloud-eval.py",
+        "args": ["gemini-4-carbon"],
+        "output": "evals/gemini_4_carbon_asr.json",
+        "needs_google_api_key": True,
+    },
 ]
 
 
