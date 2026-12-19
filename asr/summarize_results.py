@@ -13,6 +13,7 @@ from pathlib import Path
 
 from jinja2 import Environment
 
+from asr.run_evals import MODELS
 from eval_common.model_urls import repo_url
 
 SCRIPT_DIR = Path(__file__).parent
@@ -34,6 +35,7 @@ METRICS = ["weighted_wer", "wer", "cer", "openslr_wer", "openslr_cer", "rtf"]
 
 
 def load_results(results_dir: Path) -> list[dict]:
+    vendors = {m["label"]: m["vendor"] for m in MODELS if "vendor" in m}
     rows = []
     for path in sorted(results_dir.glob("*.json")):
         try:
@@ -48,10 +50,12 @@ def load_results(results_dir: Path) -> list[dict]:
                 weighted_wer = (fleurs_wer * fleurs_n + openslr_wer * openslr_n) / (
                     fleurs_n + openslr_n
                 )
+            model = data.get("model", path.stem)
+            vendor = vendors.get(model)
             rows.append(
                 {
-                    "model": data.get("model", path.stem),
-                    "repo_url": repo_url(data.get("model", path.stem)),
+                    "model": f"{vendor} {model}" if vendor else model,
+                    "repo_url": repo_url(model),
                     "cloud": data.get("cloud", False),
                     "params_b": data.get("params_b"),
                     "memory_gb": data.get("memory_gb"),
