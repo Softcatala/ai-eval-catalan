@@ -1,6 +1,6 @@
 {
   "model": "unsloth/gemma-4-12b-it-GGUF:UD-Q2_K_XL",
-  "display_name": "gemma4-12b-q2",
+  "display_name": "Google gemma4-12b-q2",
   "cloud": false,
   "params_b": 12.0,
   "memory_gb": 3.9,

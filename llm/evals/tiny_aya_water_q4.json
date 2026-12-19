@@ -1,6 +1,6 @@
 {
   "model": "CohereLabs/tiny-aya-water-GGUF:Q4_K_M",
-  "display_name": "tiny-aya-water",
+  "display_name": "Cohere tiny-aya-water",
   "cloud": false,
   "params_b": 3.35,
   "memory_gb": 1.9,

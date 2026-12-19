@@ -4,7 +4,7 @@ import os
 # Q8 variants for quantization analysis.
 MODELS = [
     {
-        "display_name": "gemma4-e4b-q2",
+        "display_name": "Google gemma4-e4b-q2",
         "output": "evals/gemma4_e4b_q2.json",
         "args": [
             "--model",
@@ -16,7 +16,7 @@ MODELS = [
         "speed_benchmark_pending": True,
     },
     {
-        "display_name": "gemma4-e4b-q8",
+        "display_name": "Google gemma4-e4b-q8",
         "output": "evals/gemma4_e4b_q8.json",
         "args": [
             "--model",
@@ -28,7 +28,7 @@ MODELS = [
         "speed_benchmark_pending": True,
     },
     {
-        "display_name": "gemma4-12b-q2",
+        "display_name": "Google gemma4-12b-q2",
         "output": "evals/gemma4_12b_q2.json",
         "args": [
             "--model",
@@ -40,7 +40,7 @@ MODELS = [
         "speed_benchmark_pending": True,
     },
     {
-        "display_name": "gemma4-12b-q8",
+        "display_name": "Google gemma4-12b-q8",
         "output": "evals/gemma4_12b_q8.json",
         "args": [
             "--model",
@@ -52,7 +52,7 @@ MODELS = [
         "speed_benchmark_pending": True,
     },
     {
-        "display_name": "gemma4-26b-q2",
+        "display_name": "Google gemma4-26b-q2",
         "output": "evals/gemma4_26b_q2.json",
         "args": [
             "--model",
@@ -64,7 +64,7 @@ MODELS = [
         "speed_benchmark_pending": True,
     },
     {
-        "display_name": "gemma4-26b-q8",
+        "display_name": "Google gemma4-26b-q8",
         "output": "evals/gemma4_26b_q8.json",
         "args": [
             "--model",
@@ -76,7 +76,7 @@ MODELS = [
         "speed_benchmark_pending": True,
     },
     {
-        "display_name": "gemma3-4b",
+        "display_name": "Google gemma3-4b",
         "output": "evals/gemma3_4b_q4.json",
         "args": [
             "--model",
@@ -86,7 +86,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "gemma3-12b",
+        "display_name": "Google gemma3-12b",
         "output": "evals/gemma3_12b_q4.json",
         "args": [
             "--model",
@@ -96,7 +96,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "gemma3-27b",
+        "display_name": "Google gemma3-27b",
         "output": "evals/gemma3_27b_q4.json",
         "args": [
             "--model",
@@ -106,7 +106,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "mistral-small-24b",
+        "display_name": "Mistral mistral-small-24b",
         "output": "evals/mistral_small_24b_q4.json",
         "args": [
             "--model",
@@ -116,7 +116,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "ministral3-8b",
+        "display_name": "Mistral ministral3-8b",
         "output": "evals/ministral3_8b_q4.json",
         "args": [
             "--model",
@@ -126,7 +126,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "ministral3-14b",
+        "display_name": "Mistral ministral3-14b",
         "output": "evals/ministral3_14b_q4.json",
         "args": [
             "--model",
@@ -136,14 +136,14 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "qwen3-14b",
+        "display_name": "Alibaba qwen3-14b",
         "output": "evals/qwen3_14b_q4.json",
         "args": ["--model", "unsloth/Qwen3-14B-GGUF:Q4_K_M"],
         "params_b": 14.0,
         "quantization": "q4",
     },
     {
-        "display_name": "phi-4-14b",
+        "display_name": "Microsoft phi-4-14b",
         "output": "evals/phi4_q4.json",
         "args": [
             "--model",
@@ -153,28 +153,28 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "qwen3.5-4b",
+        "display_name": "Alibaba qwen3.5-4b",
         "output": "evals/qwen3.5_4b_q4.json",
         "args": ["--model", "unsloth/Qwen3.5-4B-GGUF:Q4_K_M"],
         "params_b": 4.0,
         "quantization": "q4",
     },
     {
-        "display_name": "qwen3.5-9b",
+        "display_name": "Alibaba qwen3.5-9b",
         "output": "evals/qwen3.5_9b_q4.json",
         "args": ["--model", "unsloth/Qwen3.5-9B-GGUF:Q4_K_M"],
         "params_b": 9.0,
         "quantization": "q4",
     },
     {
-        "display_name": "qwen3.8-27b",
+        "display_name": "Alibaba qwen3.8-27b",
         "output": "evals/qwen3.8_27b.json",
         "args": ["--model", "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M"],
         "params_b": 27.0,
         "quantization": "q4",
     },
     {
-        "display_name": "qwen4-35b-a3b",
+        "display_name": "Alibaba qwen4-35b-a3b",
         "output": "evals/qwen4_35b_a3b_q4_k_m.json",
         "speed_benchmark_pending": True,
         "args": ["--model", "ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M"],
@@ -193,7 +193,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "glm-4.7-flash",
+        "display_name": "Zhipu glm-4.7-flash",
         "output": "evals/glm_4_7_flash_q4.json",
         "args": [
             "--model",
@@ -203,7 +203,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "llama3.1-8b",
+        "display_name": "Meta llama3.1-8b",
         "output": "evals/llama3.1_8b_q4.json",
         "args": [
             "--model",
@@ -213,7 +213,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "tiny-aya-water",
+        "display_name": "Cohere tiny-aya-water",
         "output": "evals/tiny_aya_water_q4.json",
         "args": [
             "--model",
@@ -233,7 +233,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "salamandra-7b",
+        "display_name": "BSC salamandra-7b",
         "output": "evals/salamandra_7b_fc_2607_q4_0.json",
         "args": [
             "--model",
@@ -243,7 +243,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "alia-40b-instruct-2605",
+        "display_name": "BSC alia-40b-instruct-2605",
         "output": "evals/alia_40b_instruct_2605_q4.json",
         "args": [
             "--model",
@@ -253,7 +253,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "gemma4-12b",
+        "display_name": "Google gemma4-12b",
         "output": "evals/gemma4_12b_q4.json",
         "args": [
             "--model",
@@ -263,7 +263,7 @@ MODELS = [
         "quantization": "q4",
     },
     {
-        "display_name": "gemma4-e4b",
+        "display_name": "Google gemma4-e4b",
         "output": "evals/gemma4_e4b_q4.json",
         "args": [
             "--model",
@@ -274,7 +274,7 @@ MODELS = [
         "speed_benchmark_pending": True,
     },
     {
-        "display_name": "gemma4-26b",
+        "display_name": "Google gemma4-26b",
         "output": "evals/gemma4_26b_q4.json",
         "args": [
             "--model",

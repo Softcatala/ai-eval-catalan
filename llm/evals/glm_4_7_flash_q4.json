@@ -1,6 +1,6 @@
 {
   "model": "unsloth/GLM-4.7-Flash-GGUF:Q4_K_M",
-  "display_name": "glm-4.7-flash",
+  "display_name": "Zhipu glm-4.7-flash",
   "cloud": false,
   "params_b": 30.0,
   "memory_gb": 16.9,

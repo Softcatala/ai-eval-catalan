@@ -1,6 +1,6 @@
 {
   "model": "unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF:Q4_K_M",
-  "display_name": "mistral-small-24b",
+  "display_name": "Mistral mistral-small-24b",
   "cloud": false,
   "params_b": 24,
   "memory_gb": 13.5,

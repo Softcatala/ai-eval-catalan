@@ -1,6 +1,6 @@
 {
   "model": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M",
-  "display_name": "llama3.1-8b",
+  "display_name": "Meta llama3.1-8b",
   "cloud": false,
   "params_b": 8,
   "memory_gb": 4.5,
