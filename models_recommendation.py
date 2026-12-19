@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+from asr.run_evals import with_vendor as asr_with_vendor
 from embeddings.summarize_results import composite, is_cloud
 from llm.models_config import MODELS, with_vendor
 from llm.summarize_results import CLAM_TASKS, clam_score, extract_metrics
@@ -262,7 +263,9 @@ def recommendations_json(
             return None
         precision = model.get("precision") if category != "embeddings" else None
         name = (
-            model["model"].rsplit("/", 1)[-1] if category == "asr" else model["model"]
+            asr_with_vendor(model["model"]).rsplit("/", 1)[-1]
+            if category == "asr"
+            else model["model"]
         )
         if category == "llm":
             name = with_vendor(name)

@@ -408,8 +408,22 @@ def test_asr_cli_json_output(tmp_path):
     )
 
 
-def test_export_strips_aina_prefix_and_preserves_repository_url(tmp_path, monkeypatch):
-    model = "projecte-aina/whisper-large-v3-ca-3catparla"
+@pytest.mark.parametrize(
+    "model, expected, repo",
+    [
+        ("whisper-base", "OpenAI whisper-base", "openai/whisper-base"),
+        ("omniASR_CTC_1B", "Meta omniASR_CTC_1B", "facebook/omniASR-CTC-1B"),
+        ("gemma-4-E2B", "Google gemma-4-E2B", "google/gemma-4-E2B-it"),
+        (
+            "projecte-aina/whisper-large-v3-ca-3catparla",
+            "whisper-large-v3-ca-3catparla",
+            "projecte-aina/whisper-large-v3-ca-3catparla",
+        ),
+    ],
+)
+def test_asr_export_vendor_and_repository_url(
+    tmp_path, monkeypatch, model, expected, repo
+):
     (tmp_path / "model.json").write_text(json.dumps({"model": model}))
     output = tmp_path / "asrs.json"
     monkeypatch.setattr(
@@ -429,5 +443,5 @@ def test_export_strips_aina_prefix_and_preserves_repository_url(tmp_path, monkey
     summarize_asr()
 
     row = json.loads(output.read_text())["data"][0]
-    assert row["model"] == "whisper-large-v3-ca-3catparla"
-    assert row["repo_url"] == f"https://huggingface.co/{model}"
+    assert row["model"] == expected
+    assert row["repo_url"] == f"https://huggingface.co/{repo}"

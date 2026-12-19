@@ -23,31 +23,37 @@ SCRIPT_DIR = Path(__file__).parent
 MODELS = [
     {
         "label": "whisper-tiny",
+        "vendor": "OpenAI",
         "args": ["whisper-tiny"],
         "output": "evals/whisper_tiny.json",
     },
     {
         "label": "whisper-base",
+        "vendor": "OpenAI",
         "args": ["whisper-base"],
         "output": "evals/whisper_base.json",
     },
     {
         "label": "whisper-small",
+        "vendor": "OpenAI",
         "args": ["whisper-small"],
         "output": "evals/whisper_small.json",
     },
     {
         "label": "whisper-medium",
+        "vendor": "OpenAI",
         "args": ["whisper-medium"],
         "output": "evals/whisper_medium.json",
     },
     {
         "label": "whisper-large-v3",
+        "vendor": "OpenAI",
         "args": ["whisper-large-v3"],
         "output": "evals/whisper_large_v3.json",
     },
     {
         "label": "whisper-large-v3-turbo",
+        "vendor": "OpenAI",
         "args": ["whisper-large-v3-turbo"],
         "output": "evals/whisper_large_v3_turbo.json",
     },
@@ -73,51 +79,61 @@ MODELS = [
     },
     {
         "label": "omniASR_CTC_300M",
+        "vendor": "Meta",
         "args": ["omniASR_CTC_300M"],
         "output": "evals/omni_ctc_300m.json",
     },
     {
         "label": "omniASR_CTC_1B",
+        "vendor": "Meta",
         "args": ["omniASR_CTC_1B"],
         "output": "evals/omni_ctc_1b.json",
     },
     {
         "label": "omniASR_CTC_3B",
+        "vendor": "Meta",
         "args": ["omniASR_CTC_3B"],
         "output": "evals/omni_ctc_3b.json",
     },
     {
         "label": "omniASR_CTC_7B",
+        "vendor": "Meta",
         "args": ["omniASR_CTC_7B"],
         "output": "evals/omni_ctc_7b.json",
     },
     {
         "label": "omniASR_LLM_300M",
+        "vendor": "Meta",
         "args": ["omniASR_LLM_300M"],
         "output": "evals/omni_llm_300m.json",
     },
     {
         "label": "omniASR_LLM_1B",
+        "vendor": "Meta",
         "args": ["omniASR_LLM_1B"],
         "output": "evals/omni_llm_1b.json",
     },
     {
         "label": "omniASR_LLM_3B",
+        "vendor": "Meta",
         "args": ["omniASR_LLM_3B"],
         "output": "evals/omni_llm_3b.json",
     },
     {
         "label": "omniASR_LLM_7B",
+        "vendor": "Meta",
         "args": ["omniASR_LLM_7B"],
         "output": "evals/omni_llm_7b.json",
     },
     {
         "label": "gemma-4-E4B",
+        "vendor": "Google",
         "args": ["gemma-4-E4B"],
         "output": "evals/gemma4_e4b.json",
     },
     {
         "label": "gemma-4-E2B",
+        "vendor": "Google",
         "args": ["gemma-4-E2B"],
         "output": "evals/gemma4_e2b.json",
     },
@@ -147,12 +163,21 @@ MODELS = [
     },
     {
         "label": "gemini-4-carbon",
+        "vendor": "Google",
         "script": "cloud-eval.py",
         "args": ["gemini-4-carbon"],
         "output": "evals/gemini_4_carbon_asr.json",
         "needs_google_api_key": True,
     },
 ]
+
+
+VENDORS = {m["label"]: m["vendor"] for m in MODELS if "vendor" in m}
+
+
+def with_vendor(display_name):
+    vendor = VENDORS.get(display_name)
+    return f"{vendor} {display_name}" if vendor else display_name
 
 
 def run_model(model, device, benchmark, gpu_id=None):
