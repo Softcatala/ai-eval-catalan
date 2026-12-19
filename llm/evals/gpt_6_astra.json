@@ -1,6 +1,6 @@
 {
   "model": "gpt-6-astra",
-  "display_name": "gpt-6-astra",
+  "display_name": "OpenAI gpt-6-astra",
   "cloud": true,
   "params_b": null,
   "memory_gb": null,

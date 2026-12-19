@@ -1,6 +1,6 @@
 {
   "model": "global.anthropic.claude-opus-5-5",
-  "display_name": "claude-opus-5-5",
+  "display_name": "Anthropic claude-opus-5-5",
   "cloud": true,
   "params_b": null,
   "memory_gb": null,

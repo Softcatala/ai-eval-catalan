@@ -50,7 +50,7 @@ def load_results(results_dir: Path) -> list[dict]:
                 )
             rows.append(
                 {
-                    "model": data.get("model", path.stem),
+                    "model": data.get("display_name") or data.get("model", path.stem),
                     "repo_url": repo_url(data.get("model", path.stem)),
                     "cloud": data.get("cloud", False),
                     "params_b": data.get("params_b"),

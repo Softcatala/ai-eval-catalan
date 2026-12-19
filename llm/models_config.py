@@ -285,7 +285,7 @@ MODELS = [
         "speed_benchmark_pending": True,
     },
     {
-        "display_name": "gemini-3-8-flash",
+        "display_name": "Google gemini-3-8-flash",
         "output": "evals/gemini_3_8_flash.json",
         "args": [
             "--model",
@@ -299,7 +299,7 @@ MODELS = [
         "quantization": "",
     },
     {
-        "display_name": "gemini-4-argon",
+        "display_name": "Google gemini-4-argon",
         "output": "evals/gemini_4_argon.json",
         "args": [
             "--model",
@@ -313,7 +313,7 @@ MODELS = [
         "quantization": "",
     },
     {
-        "display_name": "gpt-5.4-mini",
+        "display_name": "OpenAI gpt-5.4-mini",
         "output": "evals/gpt_5_4_mini.json",
         "args": [
             "--model",
@@ -327,7 +327,7 @@ MODELS = [
         "quantization": "",
     },
     {
-        "display_name": "gpt-6-astra",
+        "display_name": "OpenAI gpt-6-astra",
         "output": "evals/gpt_6_astra.json",
         "args": [
             "--model",
@@ -341,7 +341,7 @@ MODELS = [
         "quantization": "",
     },
     {
-        "display_name": "claude-opus-4-7",
+        "display_name": "Anthropic claude-opus-4-7",
         "output": "evals/claude_opus_4_7.json",
         "args": [
             "--model",
@@ -360,7 +360,7 @@ MODELS = [
         "quantization": "",
     },
     {
-        "display_name": "claude-opus-5-5",
+        "display_name": "Anthropic claude-opus-5-5",
         "output": "evals/claude_opus_5_5.json",
         "args": [
             "--model",

@@ -1,6 +1,6 @@
 {
   "model": "gemini-3.8-flash",
-  "display_name": "gemini-3-8-flash",
+  "display_name": "Google gemini-3-8-flash",
   "cloud": true,
   "params_b": null,
   "memory_gb": null,
