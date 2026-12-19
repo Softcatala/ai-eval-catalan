@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 from embeddings.summarize_results import composite, is_cloud
-from llm.models_config import MODELS
+from llm.models_config import MODELS, with_vendor
 from llm.summarize_results import CLAM_TASKS, clam_score, extract_metrics
 
 ROOT = Path(__file__).resolve().parent
@@ -264,6 +264,8 @@ def recommendations_json(
         name = (
             model["model"].rsplit("/", 1)[-1] if category == "asr" else model["model"]
         )
+        if category == "llm":
+            name = with_vendor(name)
         return name + (f" · {precision}" if precision else "")
 
     if category in ("asr", "embeddings"):

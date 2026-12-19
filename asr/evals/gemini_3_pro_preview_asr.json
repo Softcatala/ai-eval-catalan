@@ -1,6 +1,5 @@
 {
   "model": "gemini-3.1-pro-preview",
-  "display_name": "Google gemini-3.1-pro-preview",
   "params_b": null,
   "memory_gb": null,
   "cloud": true,

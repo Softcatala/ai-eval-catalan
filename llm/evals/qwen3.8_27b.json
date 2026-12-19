@@ -1,6 +1,6 @@
 {
   "model": "unsloth/Qwen3.8-27B-GGUF:Q4_K_M",
-  "display_name": "Alibaba qwen3.8-27b",
+  "display_name": "qwen3.8-27b",
   "cloud": false,
   "params_b": 27,
   "memory_gb": 15.2,

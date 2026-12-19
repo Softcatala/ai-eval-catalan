@@ -1,6 +1,5 @@
 {
   "model": "gpt-transcribe",
-  "display_name": "OpenAI gpt-transcribe",
   "params_b": null,
   "memory_gb": null,
   "cloud": true,

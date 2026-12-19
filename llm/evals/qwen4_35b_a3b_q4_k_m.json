@@ -1,6 +1,6 @@
 {
   "model": "ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M",
-  "display_name": "Alibaba qwen4-35b-a3b",
+  "display_name": "qwen4-35b-a3b",
   "cloud": false,
   "params_b": 35.0,
   "memory_gb": 19.7,

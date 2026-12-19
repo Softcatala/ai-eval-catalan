@@ -1,6 +1,5 @@
 {
   "model": "gemini-3.8-flash",
-  "display_name": "Google gemini-3.8-flash",
   "hardware": null,
   "cloud": true,
   "evaluated_at": "2026-09-12T18:17:40+00:00",

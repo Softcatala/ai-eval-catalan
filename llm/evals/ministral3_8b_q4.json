@@ -1,6 +1,6 @@
 {
   "model": "unsloth/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M",
-  "display_name": "Mistral ministral3-8b",
+  "display_name": "ministral3-8b",
   "cloud": false,
   "params_b": 8,
   "memory_gb": 4.5,

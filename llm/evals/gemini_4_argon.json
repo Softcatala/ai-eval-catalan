@@ -1,6 +1,6 @@
 {
   "model": "gemini-4-argon",
-  "display_name": "Google gemini-4-argon",
+  "display_name": "gemini-4-argon",
   "cloud": true,
   "params_b": null,
   "memory_gb": null,

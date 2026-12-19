@@ -361,8 +361,8 @@ def test_qwen_recommendation_prefers_9b_for_8_and_16_gb():
         ]
     }
     rows = recommendations_json(candidates, [8, 16])["data"]
-    assert all(row["recommended"] == "qwen3.5-9b · Q4_K_M" for row in rows)
-    assert rows[1]["alternatives"] == "qwen3-14b · Q4_K_M"
+    assert all(row["recommended"] == "Alibaba qwen3.5-9b · Q4_K_M" for row in rows)
+    assert rows[1]["alternatives"] == "Alibaba qwen3-14b · Q4_K_M"
 
 
 @pytest.mark.parametrize(

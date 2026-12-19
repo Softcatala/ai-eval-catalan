@@ -1,6 +1,6 @@
 {
   "model": "unsloth/gemma-4-E4B-it-GGUF:Q8_0",
-  "display_name": "Google gemma4-e4b-q8",
+  "display_name": "gemma4-e4b-q8",
   "cloud": false,
   "params_b": 4.0,
   "memory_gb": 4.2,

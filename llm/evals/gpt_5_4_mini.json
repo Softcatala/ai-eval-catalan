@@ -1,6 +1,6 @@
 {
   "model": "gpt-5.4-mini",
-  "display_name": "OpenAI gpt-5.4-mini",
+  "display_name": "gpt-5.4-mini",
   "cloud": true,
   "params_b": null,
   "memory_gb": null,

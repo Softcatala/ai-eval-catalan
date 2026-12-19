@@ -123,6 +123,7 @@ MODELS = [
     },
     {
         "label": "gpt-transcribe",
+        "vendor": "OpenAI",
         "script": "cloud-eval.py",
         "args": ["gpt-transcribe"],
         "output": "evals/gpt_transcribe.json",
@@ -130,6 +131,7 @@ MODELS = [
     },
     {
         "label": "gemini-3.8-flash",
+        "vendor": "Google",
         "script": "cloud-eval.py",
         "args": ["gemini-3.8-flash"],
         "output": "evals/gemini_3_8_flash_asr.json",
@@ -137,6 +139,7 @@ MODELS = [
     },
     {
         "label": "gemini-3.1-pro-preview",
+        "vendor": "Google",
         "script": "cloud-eval.py",
         "args": ["gemini-3.1-pro-preview"],
         "output": "evals/gemini_3_pro_preview_asr.json",

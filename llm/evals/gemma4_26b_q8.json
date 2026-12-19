@@ -1,6 +1,6 @@
 {
   "model": "unsloth/gemma-4-26B-A4B-it-GGUF:Q8_0",
-  "display_name": "Google gemma4-26b-q8",
+  "display_name": "gemma4-26b-q8",
   "cloud": false,
   "params_b": 26.0,
   "memory_gb": 27.6,
