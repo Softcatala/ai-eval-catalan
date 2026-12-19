@@ -262,11 +262,7 @@ def recommendations_json(
         if model is None:
             return None
         precision = model.get("precision") if category != "embeddings" else None
-        name = (
-            asr_with_vendor(model["model"]).rsplit("/", 1)[-1]
-            if category == "asr"
-            else model["model"]
-        )
+        name = asr_with_vendor(model["model"]) if category == "asr" else model["model"]
         if category == "llm":
             name = with_vendor(name)
         return name + (f" · {precision}" if precision else "")

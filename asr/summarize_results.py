@@ -138,8 +138,7 @@ def main():
     }
     json_rows = [
         {
-            "model": ("(*) " if r.get("cloud", False) else "")
-            + r["model"].rsplit("/", 1)[-1],
+            "model": ("(*) " if r.get("cloud", False) else "") + r["model"],
             "repo_url": r["repo_url"],
             "cloud": r.get("cloud", False),
             "params_b": (

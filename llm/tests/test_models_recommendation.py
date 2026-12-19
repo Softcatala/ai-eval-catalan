@@ -411,12 +411,17 @@ def test_asr_cli_json_output(tmp_path):
 @pytest.mark.parametrize(
     "model, expected, repo",
     [
+        (
+            "duhow/whisper-large-v3-turbo-cat",
+            "BSC whisper-large-v3-turbo-cat",
+            "duhow/whisper-large-v3-turbo-cat",
+        ),
         ("whisper-base", "OpenAI whisper-base", "openai/whisper-base"),
         ("omniASR_CTC_1B", "Meta omniASR_CTC_1B", "facebook/omniASR-CTC-1B"),
         ("gemma-4-E2B", "Google gemma-4-E2B", "google/gemma-4-E2B-it"),
         (
             "projecte-aina/whisper-large-v3-ca-3catparla",
-            "whisper-large-v3-ca-3catparla",
+            "BSC whisper-large-v3-ca-3catparla",
             "projecte-aina/whisper-large-v3-ca-3catparla",
         ),
     ],

@@ -59,11 +59,13 @@ MODELS = [
     },
     {
         "label": "whisper-large-v3-ca",
+        "vendor": "BSC",
         "args": ["projecte-aina/whisper-large-v3-ca-3catparla"],
         "output": "evals/whisper_large_v3_ca.json",
     },
     {
         "label": "duhow/whisper-large-v3-turbo-cat",
+        "vendor": "BSC",
         "args": ["duhow/whisper-large-v3-turbo-cat"],
         "output": "evals/duhow_whisper_large_v3_turbo_cat.json",
     },
@@ -172,11 +174,12 @@ MODELS = [
 ]
 
 
-VENDORS = {m["label"]: m["vendor"] for m in MODELS if "vendor" in m}
+VENDORS = {m["args"][0]: m["vendor"] for m in MODELS if "vendor" in m}
 
 
-def with_vendor(display_name):
-    vendor = VENDORS.get(display_name)
+def with_vendor(model_id):
+    vendor = VENDORS.get(model_id)
+    display_name = model_id.rsplit("/", 1)[-1]
     return f"{vendor} {display_name}" if vendor else display_name
 
 
