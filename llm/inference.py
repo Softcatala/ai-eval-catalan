@@ -61,6 +61,11 @@ def inference_params(max_tokens=None, provider="llama", model_name=""):
             # enough headroom for that segment and let llama.cpp parse the
             # model's native stop tokens itself.
             params["max_tokens"] = max(params["max_tokens"], 256)
+        elif "nemochonk" in model_name:
+            # Its chat template only accepts low/high/max (no "none"), so use
+            # the lowest effort and leave room for the reasoning segment.
+            params["reasoning_effort"] = "low"
+            params["max_tokens"] = max(params["max_tokens"], 1024)
     elif provider == "gemini":
         if "gemini-3" in model_name:
             if params["reasoning_effort"] == "none":
