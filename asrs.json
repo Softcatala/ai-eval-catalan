@@ -44,7 +44,7 @@
             "rtf": null
         },
         {
-            "model": "(*) gpt-transcribe",
+            "model": "(*) OpenAI gpt-transcribe",
             "repo_url": "https://platform.openai.com/docs/models/gpt-transcribe",
             "cloud": true,
             "params_b": null,
@@ -57,7 +57,7 @@
             "rtf": null
         },
         {
-            "model": "(*) gemini-3.8-flash",
+            "model": "(*) Google gemini-3.8-flash",
             "repo_url": "https://ai.google.dev/gemini-api/docs/models",
             "cloud": true,
             "params_b": null,
@@ -96,7 +96,7 @@
             "rtf": null
         },
         {
-            "model": "(*) gemini-3.1-pro-preview",
+            "model": "(*) Google gemini-3.1-pro-preview",
             "repo_url": "https://ai.google.dev/gemini-api/docs/models",
             "cloud": true,
             "params_b": null,

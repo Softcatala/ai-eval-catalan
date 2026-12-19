@@ -18,7 +18,7 @@
     "flores_comet_checkpoint": "Unbabel/wmt22-comet-da",
     "data": [
         {
-            "model": "gemma4-26b-q8",
+            "model": "Google gemma4-26b-q8",
             "quantization": "q8",
             "repo_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
             "cloud": false,
@@ -41,7 +41,7 @@
             "clam": 58.99
         },
         {
-            "model": "gemma4-26b",
+            "model": "Google gemma4-26b",
             "quantization": "q4",
             "repo_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
             "cloud": false,
@@ -64,7 +64,7 @@
             "clam": 58.66
         },
         {
-            "model": "gemma4-26b-q2",
+            "model": "Google gemma4-26b-q2",
             "quantization": "q2",
             "repo_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
             "cloud": false,
@@ -87,7 +87,7 @@
             "clam": 58.37
         },
         {
-            "model": "gemma4-12b-q8",
+            "model": "Google gemma4-12b-q8",
             "quantization": "q8",
             "repo_url": "https://huggingface.co/google/gemma-4-12b-it",
             "cloud": false,
@@ -110,7 +110,7 @@
             "clam": 57.87
         },
         {
-            "model": "gemma4-12b",
+            "model": "Google gemma4-12b",
             "quantization": "q4",
             "repo_url": "https://huggingface.co/google/gemma-4-12b-it",
             "cloud": false,
@@ -133,7 +133,7 @@
             "clam": 55.47
         },
         {
-            "model": "gemma4-12b-q2",
+            "model": "Google gemma4-12b-q2",
             "quantization": "q2",
             "repo_url": "https://huggingface.co/google/gemma-4-12b-it",
             "cloud": false,
@@ -156,7 +156,7 @@
             "clam": 42.78
         },
         {
-            "model": "gemma4-e4b-q8",
+            "model": "Google gemma4-e4b-q8",
             "quantization": "q8",
             "repo_url": "https://huggingface.co/google/gemma-4-E4B-it",
             "cloud": false,
@@ -179,7 +179,7 @@
             "clam": 51.52
         },
         {
-            "model": "gemma4-e4b",
+            "model": "Google gemma4-e4b",
             "quantization": "q4",
             "repo_url": "https://huggingface.co/google/gemma-4-E4B-it",
             "cloud": false,
@@ -202,7 +202,7 @@
             "clam": 50.98
         },
         {
-            "model": "gemma4-e4b-q2",
+            "model": "Google gemma4-e4b-q2",
             "quantization": "q2",
             "repo_url": "https://huggingface.co/google/gemma-4-E4B-it",
             "cloud": false,
