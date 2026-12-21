@@ -155,7 +155,7 @@
             "clam": 62.92
         },
         {
-            "model": "mistral5-nano-95b-a7b",
+            "model": "Mistral mistral5-nano-95b-a7b",
             "quantization": "q4",
             "repo_url": "https://huggingface.co/jordimas/NemoChonk-Nano-95B-A7B-Preview-GGUF",
             "cloud": false,
@@ -201,7 +201,7 @@
             "clam": 60.58
         },
         {
-            "model": "muse-glimmer-30b",
+            "model": "Meta muse-glimmer-30b",
             "quantization": "q4",
             "repo_url": "https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF",
             "cloud": false,
