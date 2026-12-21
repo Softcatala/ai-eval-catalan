@@ -200,6 +200,14 @@ MODELS = [
         "quantization": "q4",
     },
     {
+        "display_name": "mistral5-nano-95b-a7b",
+        "output": "evals/mistral5_nano_95b_a7b_q4_k_m.json",
+        "speed_benchmark_pending": True,
+        "args": ["--model", "jordimas/NemoChonk-Nano-95B-A7B-Preview-GGUF:Q4_K_M"],
+        "params_b": 95.0,
+        "quantization": "q4",
+    },
+    {
         "display_name": "muse-glimmer-30b",
         "output": "evals/muse_glimmer_30b_q4_k_m.json",
         "speed_benchmark_pending": True,

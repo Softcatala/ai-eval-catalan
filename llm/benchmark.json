@@ -336,6 +336,18 @@
       "generation_seconds": 6.7658,
       "generation_tokens_per_sec": 37.84,
       "timestamp": "2026-12-04T14:50:05.314494+00:00"
+    },
+    {
+      "model": "mistral5-nano-95b-a7b",
+      "model_spec": "jordimas/NemoChonk-Nano-95B-A7B-Preview-GGUF:Q4_K_M",
+      "server_model": "jordimas/NemoChonk-Nano-95B-A7B-Preview-GGUF:Q4_K_M",
+      "backend": "eval-http",
+      "device": "cuda",
+      "prompt_tokens": 4,
+      "generated_tokens": 256,
+      "generation_seconds": 8.8615,
+      "generation_tokens_per_sec": 28.89,
+      "timestamp": "2026-12-21T15:52:05.559344+00:00"
     }
   ]
 }
