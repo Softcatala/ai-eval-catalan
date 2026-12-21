@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from llm.models_config import with_vendor
 from summarize_results import (
     CLAM_TASKS,
     COLUMN_LABELS,
@@ -51,7 +52,9 @@ def load_rows(results_dir):
 
         rows.append(
             {
-                "model": data.get("display_name") or data.get("model") or path.stem,
+                "model": with_vendor(
+                    data.get("display_name") or data.get("model") or path.stem
+                ),
                 "components": components,
                 "clam": fmean(components.values()),
             }

@@ -313,8 +313,7 @@ def main():
     results_dir = Path(args.results_dir)
     benchmark_speeds = load_benchmark_speeds(Path(args.benchmark_json))
 
-    # Build lookup from output path -> quantized_analysis_only using run_evals.py as source of truth
-    from llm.run_evals import MODELS
+    from llm.models_config import MODELS, with_vendor
 
     quantized_only_by_output = {
         Path(m["output"]).name: m.get("quantized_analysis_only", False) for m in MODELS
@@ -332,6 +331,7 @@ def main():
     rows = []
     all_metric_keys = []
     repo_url_by_label = {}
+    gemma4_labels = set()
 
     for label, path in discover_result_files(results_dir):
         with open(path) as f:
@@ -339,7 +339,7 @@ def main():
         metrics = extract_metrics(data)
         params_b = data.get("params_b")
         memory_gb = data.get("memory_gb")
-        display = data.get("display_name") or label
+        name = data.get("display_name") or label
         cloud = data.get("cloud", False)
         quantized_analysis_only = quantized_only_by_output.get(path.name, False)
         quantization = data.get("quantization") or quantization_by_output.get(
@@ -356,12 +356,15 @@ def main():
             data.get("model"),
         ]
         if not quantized_analysis_only:
-            speed_keys.extend((display, display_name_by_output.get(path.name)))
+            speed_keys.extend((name, display_name_by_output.get(path.name)))
         speed_keys = tuple(key for key in speed_keys if key is not None)
         generation_tokens_per_sec = next(
             (benchmark_speeds[key] for key in speed_keys if key in benchmark_speeds),
             None,
         )
+        display = with_vendor(name)
+        if name.startswith("gemma4"):
+            gemma4_labels.add(display)
         repo_url_by_label[display] = repo_url(model_id)
         rows.append(
             (
@@ -520,7 +523,7 @@ def main():
     print(f"Normalized JSON saved to {json_path}")
 
     quantized_json_rows = sorted(
-        [r for r in json_rows if r["model"].startswith("gemma4")],
+        [r for r in json_rows if r["model"] in gemma4_labels],
         key=lambda r: (
             -(r["params_b"] or 0),
             re.sub(r"-q\d+$", "", r["model"].lower()),
