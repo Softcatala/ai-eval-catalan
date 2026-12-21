@@ -201,6 +201,7 @@ MODELS = [
     },
     {
         "display_name": "mistral5-nano-95b-a7b",
+        "vendor": "Mistral",
         "output": "evals/mistral5_nano_95b_a7b_q4_k_m.json",
         "speed_benchmark_pending": True,
         "args": ["--model", "jordimas/NemoChonk-Nano-95B-A7B-Preview-GGUF:Q4_K_M"],
@@ -209,6 +210,7 @@ MODELS = [
     },
     {
         "display_name": "muse-glimmer-30b",
+        "vendor": "Meta",
         "output": "evals/muse_glimmer_30b_q4_k_m.json",
         "speed_benchmark_pending": True,
         "args": [
