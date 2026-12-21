@@ -209,6 +209,7 @@ MODELS = [
     },
     {
         "display_name": "muse-glimmer-30b",
+        "vendor": "Meta",
         "output": "evals/muse_glimmer_30b_q4_k_m.json",
         "speed_benchmark_pending": True,
         "args": [
