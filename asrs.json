@@ -161,6 +161,19 @@
             "rtf": 0.0543
         },
         {
+            "model": "bloodbare gemma-4-12B-it-ca",
+            "repo_url": "https://huggingface.co/bloodbare/gemma-4-12B-it-ca",
+            "cloud": false,
+            "params_b": 12.0,
+            "memory_gb": 23.9,
+            "weighted_wer": 0.0857,
+            "wer": 0.0993,
+            "cer": 0.0376,
+            "openslr_wer": 0.0722,
+            "openslr_cer": 0.0229,
+            "rtf": null
+        },
+        {
             "model": "OpenAI whisper-medium",
             "repo_url": "https://huggingface.co/openai/whisper-medium",
             "cloud": false,
