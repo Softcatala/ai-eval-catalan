@@ -57,4 +57,16 @@ make asr-eval ASR_ARGS="--device cuda --jobs 2"
 
 L'orquestrador omet els models que ja tenen els benchmarks sol·licitats i els models d'API sense la clau corresponent. Usa `--overwrite` per repetir les avaluacions. Els resultats es desen a `asr/evals/`; en executar els avaluadors directament, cal indicar `--output` per desar el JSON.
 
+### Velocitat (RTF)
+
+La taula i les recomanacions només usen l'RTF d'`asr/benchmark.json`, mesurat per a tots els models a la mateixa màquina (CPU). Cada model transcriu 3 àudios d'escalfament i 50 de FLEURS; l'RTF és el temps total d'inferència dividit per la durada total dels àudios.
+
+```bash
+cd asr
+.venv/bin/python benchmark.py --check   # comprova que tots els models funcionen
+.venv/bin/python benchmark.py           # mesura els que encara no hi són
+```
+
+Per als models omniASR, indica a `OMNI_PYTHON` l'intèrpret que té `omnilingual_asr` instal·lat. Usa `--overwrite` per repetir les mesures.
+
 [Torna al README](../README.md)
