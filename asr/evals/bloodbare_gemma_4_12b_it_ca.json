@@ -1,0 +1,19 @@
+{
+  "model": "bloodbare/gemma-4-12B-it-ca",
+  "params_b": 12.0,
+  "memory_gb": 23.9,
+  "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+  "evaluated_at": "2026-12-29T19:08:34+00:00",
+  "benchmarks": {
+    "fleurs_ca": {
+      "wer": 0.0993,
+      "cer": 0.0376,
+      "n": 400
+    },
+    "openslr69_ca": {
+      "wer": 0.0722,
+      "cer": 0.0229,
+      "n": 400
+    }
+  }
+}

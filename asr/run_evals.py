@@ -140,6 +140,12 @@ MODELS = [
         "output": "evals/gemma4_e2b.json",
     },
     {
+        "label": "bloodbare/gemma-4-12B-it-ca",
+        "vendor": "bloodbare",
+        "args": ["bloodbare/gemma-4-12B-it-ca"],
+        "output": "evals/bloodbare_gemma_4_12b_it_ca.json",
+    },
+    {
         "label": "gpt-transcribe",
         "vendor": "OpenAI",
         "script": "cloud-eval.py",

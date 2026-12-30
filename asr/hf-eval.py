@@ -86,6 +86,7 @@ WHISPER_MODELS = [
 GEMMA_MODELS = [
     "gemma-4-E4B",
     "gemma-4-E2B",
+    "bloodbare/gemma-4-12B-it-ca",
 ]
 
 COHERE_MODELS = [
@@ -220,7 +221,7 @@ class Gemma4Wrapper:
     def __init__(self, model_name: str, device: str):
         from transformers import AutoModelForMultimodalLM, AutoProcessor
 
-        model_id = f"google/{model_name}-it"
+        model_id = model_name if "/" in model_name else f"google/{model_name}-it"
         self.processor = AutoProcessor.from_pretrained(model_id)
         self.model = AutoModelForMultimodalLM.from_pretrained(
             model_id,
@@ -280,9 +281,11 @@ class Gemma4Wrapper:
             response = self.processor.decode(
                 outputs[0][input_len:], skip_special_tokens=False
             )
-            parsed = self.processor.parse_response(response)
+            parsed = self.processor.parse_response(
+                response, prefix=inputs["input_ids"][0][:input_len]
+            )
             if isinstance(parsed, dict):
-                return parsed.get("text", parsed.get("transcription", str(parsed)))
+                return parsed.get("content", str(parsed))
             return parsed
         finally:
             os.unlink(tmp_path)
