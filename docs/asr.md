@@ -61,12 +61,16 @@ L'orquestrador omet els models que ja tenen els benchmarks sol·licitats i els m
 
 La taula i les recomanacions només usen l'RTF d'`asr/benchmark.json`, mesurat per a tots els models a la mateixa màquina (CPU). Cada model transcriu 3 àudios d'escalfament i 50 de FLEURS; l'RTF és el temps total d'inferència dividit per la durada total dels àudios.
 
+Des de l'arrel del repositori, amb l'entorn `asr/.venv` creat:
+
 ```bash
-cd asr
-.venv/bin/python benchmark.py --check   # comprova que tots els models funcionen
-.venv/bin/python benchmark.py           # mesura els que encara no hi són
+make asr-omni-setup                   # una vegada: entorn separat per als models omniASR
+make asr-benchmark ASR_ARGS=--check   # comprova que tots els models funcionen
+make asr-benchmark                    # mesura els que encara no hi són
 ```
 
-Per als models omniASR, indica a `OMNI_PYTHON` l'intèrpret que té `omnilingual_asr` instal·lat. Usa `--overwrite` per repetir les mesures.
+`asr-omni-setup` crea l'entorn a `~/.cache/asr-omni-venv` (es pot canviar amb `OMNI_VENV`). Usa `ASR_ARGS=--overwrite` per repetir les mesures.
+
+Cada model es carrega amb la seva precisió habitual en CPU (per exemple, Whisper en float32 i Gemma 4 en la precisió desada), i l'RTF ho reflecteix.
 
 [Torna al README](../README.md)

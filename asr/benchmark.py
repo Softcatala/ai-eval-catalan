@@ -1,5 +1,5 @@
 """
-Measures the RTF of every local ASR model on this machine (see benchmark.md).
+Measures the RTF of every local ASR model on this machine (see docs/asr.md).
 
 Usage:
   python benchmark.py --check     # load each model and transcribe one clip

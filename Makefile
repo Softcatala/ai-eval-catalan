@@ -1,5 +1,6 @@
 GGUF_DIR ?= models/gguf
 GGUF_MODELS ?=
+OMNI_VENV ?= $(HOME)/.cache/asr-omni-venv
 PYTHON_SOURCES := models_recommendation.py render_index_local.py render_tables.py eval_common asr embeddings llm jev
 
 .PHONY: render-local recommendation format format-check publish-check unit-test data-validation llm-download-ggufs
@@ -39,7 +40,18 @@ data-validation:
 llm-download-ggufs:
 	cd llm && uv run python download_ggufs.py --output-dir "$(abspath $(GGUF_DIR))" --presets-file "$(abspath $(GGUF_DIR))/presets.ini" $(if $(GGUF_MODELS),--models $(GGUF_MODELS),) $(if $(GGUF_INCLUDE_QUANTIZED_ANALYSIS),--include-quantized-analysis,)
 
-.PHONY: llm-eval asr-eval embeddings-eval asr-prepare jev-eval
+.PHONY: llm-eval asr-eval embeddings-eval asr-prepare jev-eval asr-omni-setup asr-benchmark
+
+asr-omni-setup:
+	uv venv --allow-existing -p 3.12 $(OMNI_VENV)
+	uv pip install --python $(OMNI_VENV)/bin/python \
+		--extra-index-url https://fair.pkg.atmeta.com/fairseq2/whl/pt2.8.0/cpu \
+		--extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match \
+		torch==2.8.0+cpu torchaudio==2.8.0+cpu fairseq2==0.6 fairseq2n==0.6+cpu omnilingual-asr==0.2.0 \
+		'numpy>=1.26,<2' 'pyarrow<21' soundfile jiwer tqdm
+
+asr-benchmark:
+	cd asr && OMNI_PYTHON=$(OMNI_VENV)/bin/python .venv/bin/python -u benchmark.py $(ASR_ARGS)
 
 llm-eval:
 	cd llm && uv run python run_evals.py $(LLM_ARGS)
