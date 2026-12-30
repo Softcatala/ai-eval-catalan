@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+from asr.result_io import load_rtfs
 from asr.run_evals import with_vendor as asr_with_vendor
 from embeddings.summarize_results import composite, is_cloud
 from llm.models_config import MODELS, with_vendor
@@ -114,7 +115,7 @@ def load_candidates(root, memory_file=MEMORY_FILE):
                 "memory_gb": memory,
             }
             if category == "asr":
-                rtf = data.get("benchmarks", {}).get("fleurs_ca", {}).get("rtf")
+                rtf = load_rtfs(root / "asr/benchmark.json").get(model_id)
                 candidate["rtf"] = rtf if finite_number(rtf) and rtf >= 0 else None
             elif category == "embeddings":
                 dimension = data.get("embedding_dim")

@@ -1,0 +1,191 @@
+{
+  "runs": [
+    {
+      "model": "whisper-tiny",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 37.95,
+      "rtf": 0.0662,
+      "rtf_first_20": 0.0649,
+      "timestamp": "2026-12-30T14:13:59+00:00"
+    },
+    {
+      "model": "whisper-base",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 57.27,
+      "rtf": 0.0998,
+      "rtf_first_20": 0.1,
+      "timestamp": "2026-12-30T14:15:04+00:00"
+    },
+    {
+      "model": "whisper-small",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 148.33,
+      "rtf": 0.2586,
+      "rtf_first_20": 0.241,
+      "timestamp": "2026-12-30T14:17:45+00:00"
+    },
+    {
+      "model": "whisper-medium",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 417.47,
+      "rtf": 0.7278,
+      "rtf_first_20": 0.7401,
+      "timestamp": "2026-12-30T14:25:13+00:00"
+    },
+    {
+      "model": "whisper-large-v3",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 1118.16,
+      "rtf": 1.9494,
+      "rtf_first_20": 1.8895,
+      "timestamp": "2026-12-30T14:45:14+00:00"
+    },
+    {
+      "model": "whisper-large-v3-turbo",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 292.78,
+      "rtf": 0.5104,
+      "rtf_first_20": 0.4941,
+      "timestamp": "2026-12-30T14:50:27+00:00"
+    },
+    {
+      "model": "projecte-aina/whisper-large-v3-ca-3catparla",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 1137.42,
+      "rtf": 1.983,
+      "rtf_first_20": 1.9717,
+      "timestamp": "2026-12-30T15:10:43+00:00"
+    },
+    {
+      "model": "duhow/whisper-large-v3-turbo-cat",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 309.36,
+      "rtf": 0.5393,
+      "rtf_first_20": 0.5291,
+      "timestamp": "2026-12-30T15:16:13+00:00"
+    },
+    {
+      "model": "LzByte/cohere-transcribe-2.0-ca-v2",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 124.92,
+      "rtf": 0.2178,
+      "rtf_first_20": 0.2019,
+      "timestamp": "2026-12-30T15:18:31+00:00"
+    },
+    {
+      "model": "projecte-aina/stt_ca-es_conformer_transducer_large",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 19.07,
+      "rtf": 0.0332,
+      "rtf_first_20": 0.0346,
+      "timestamp": "2026-12-30T15:18:58+00:00"
+    },
+    {
+      "model": "omniASR_CTC_300M",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 13.75,
+      "rtf": 0.024,
+      "rtf_first_20": 0.0243,
+      "timestamp": "2026-12-30T15:19:17+00:00"
+    },
+    {
+      "model": "omniASR_LLM_300M",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 739.69,
+      "rtf": 1.2896,
+      "rtf_first_20": 1.3034,
+      "timestamp": "2026-12-30T15:34:38+00:00"
+    },
+    {
+      "model": "gemma-4-E4B",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 387.12,
+      "rtf": 0.6749,
+      "rtf_first_20": 0.6952,
+      "timestamp": "2026-12-30T15:41:39+00:00"
+    },
+    {
+      "model": "gemma-4-E2B",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 214.9,
+      "rtf": 0.3747,
+      "rtf_first_20": 0.3712,
+      "timestamp": "2026-12-30T15:45:34+00:00"
+    },
+    {
+      "model": "bloodbare/gemma-4-12B-it-ca",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 876.29,
+      "rtf": 1.5277,
+      "rtf_first_20": 1.5745,
+      "timestamp": "2026-12-30T16:01:07+00:00"
+    },
+    {
+      "model": "omniASR_CTC_1B",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 29.05,
+      "rtf": 0.0507,
+      "rtf_first_20": 0.0551,
+      "timestamp": "2026-12-30T16:04:05+00:00"
+    },
+    {
+      "model": "omniASR_CTC_3B",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 573.58,
+      "inference_seconds": 76.56,
+      "rtf": 0.1335,
+      "rtf_first_20": 0.1162,
+      "timestamp": "2026-12-30T16:05:33+00:00"
+    }
+  ]
+}

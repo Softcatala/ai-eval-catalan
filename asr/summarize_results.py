@@ -13,6 +13,7 @@ from pathlib import Path
 
 from jinja2 import Environment
 
+from asr.result_io import load_rtfs
 from asr.run_evals import with_vendor
 from eval_common.model_urls import repo_url
 
@@ -36,6 +37,7 @@ METRICS = ["weighted_wer", "wer", "cer", "openslr_wer", "openslr_cer", "rtf"]
 
 def load_results(results_dir: Path) -> list[dict]:
     rows = []
+    rtfs = load_rtfs(SCRIPT_DIR / "benchmark.json")
     for path in sorted(results_dir.glob("*.json")):
         try:
             with open(path) as f:
@@ -62,7 +64,7 @@ def load_results(results_dir: Path) -> list[dict]:
                     "cer": fleurs.get("cer"),
                     "openslr_wer": openslr_wer,
                     "openslr_cer": openslr.get("cer"),
-                    "rtf": fleurs.get("rtf"),
+                    "rtf": rtfs.get(model),
                     "n": fleurs.get("n"),
                 }
             )
