@@ -9,13 +9,11 @@
     "fleurs_ca": {
       "wer": 0.0271,
       "cer": 0.0145,
-      "rtf": null,
       "n": 400
     },
     "openslr69_ca": {
       "wer": 0.0388,
       "cer": 0.0268,
-      "rtf": null,
       "n": 400
     }
   }

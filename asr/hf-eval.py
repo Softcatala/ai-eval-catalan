@@ -535,7 +535,6 @@ def main():
         benchmark_results[benchmark_key] = {
             "wer": round(result.wer, 4),
             "cer": round(result.cer, 4),
-            **({"rtf": round(result.avg_rtf, 4)} if args.device == "cuda" else {}),
             "n": result.num_samples + result.num_errors,
             **({"num_errors": result.num_errors} if result.num_errors else {}),
         }
