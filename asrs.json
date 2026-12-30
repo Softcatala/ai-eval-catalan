@@ -80,7 +80,7 @@
             "cer": 0.0128,
             "openslr_wer": 0.068,
             "openslr_cer": 0.0379,
-            "rtf": null
+            "rtf": 0.2178
         },
         {
             "model": "stt_ca-es_conformer_transducer_large",
@@ -93,7 +93,7 @@
             "cer": 0.0309,
             "openslr_wer": 0.0506,
             "openslr_cer": 0.0181,
-            "rtf": null
+            "rtf": 0.0332
         },
         {
             "model": "(*) Google gemini-3.1-pro-preview",
@@ -119,7 +119,7 @@
             "cer": 0.0339,
             "openslr_wer": 0.0567,
             "openslr_cer": 0.019,
-            "rtf": 0.3651
+            "rtf": 1.983
         },
         {
             "model": "OpenAI whisper-large-v3-turbo",
@@ -132,7 +132,7 @@
             "cer": 0.0173,
             "openslr_wer": 0.0752,
             "openslr_cer": 0.0285,
-            "rtf": 0.0543
+            "rtf": 0.5104
         },
         {
             "model": "OpenAI whisper-large-v3",
@@ -145,7 +145,7 @@
             "cer": 0.0171,
             "openslr_wer": 0.0858,
             "openslr_cer": 0.036,
-            "rtf": 0.2297
+            "rtf": 1.9494
         },
         {
             "model": "BSC whisper-large-v3-turbo-cat",
@@ -158,7 +158,7 @@
             "cer": 0.0715,
             "openslr_wer": 0.048,
             "openslr_cer": 0.017,
-            "rtf": 0.0543
+            "rtf": 0.5393
         },
         {
             "model": "bloodbare gemma-4-12B-it-ca",
@@ -171,7 +171,7 @@
             "cer": 0.0376,
             "openslr_wer": 0.0722,
             "openslr_cer": 0.0229,
-            "rtf": null
+            "rtf": 1.5277
         },
         {
             "model": "OpenAI whisper-medium",
@@ -184,7 +184,7 @@
             "cer": 0.0244,
             "openslr_wer": 0.1072,
             "openslr_cer": 0.0425,
-            "rtf": 0.1531
+            "rtf": 0.7278
         },
         {
             "model": "Meta omniASR_CTC_3B",
@@ -197,7 +197,7 @@
             "cer": 0.028,
             "openslr_wer": 0.1234,
             "openslr_cer": 0.0357,
-            "rtf": 0.1444
+            "rtf": 0.1335
         },
         {
             "model": "Meta omniASR_LLM_300M",
@@ -210,7 +210,7 @@
             "cer": 0.0353,
             "openslr_wer": 0.1256,
             "openslr_cer": 0.0388,
-            "rtf": 0.3173
+            "rtf": 1.2896
         },
         {
             "model": "Meta omniASR_CTC_1B",
@@ -223,7 +223,7 @@
             "cer": 0.0341,
             "openslr_wer": 0.1502,
             "openslr_cer": 0.0419,
-            "rtf": 0.0517
+            "rtf": 0.0507
         },
         {
             "model": "OpenAI whisper-small",
@@ -236,7 +236,7 @@
             "cer": 0.0403,
             "openslr_wer": 0.1679,
             "openslr_cer": 0.0626,
-            "rtf": 0.074
+            "rtf": 0.2586
         },
         {
             "model": "Meta omniASR_CTC_300M",
@@ -249,7 +249,7 @@
             "cer": 0.0537,
             "openslr_wer": 0.2488,
             "openslr_cer": 0.0665,
-            "rtf": 0.0206
+            "rtf": 0.024
         },
         {
             "model": "OpenAI whisper-base",
@@ -262,7 +262,7 @@
             "cer": 0.0823,
             "openslr_wer": 0.3085,
             "openslr_cer": 0.1214,
-            "rtf": 0.0435
+            "rtf": 0.0998
         },
         {
             "model": "Google gemma-4-E2B",
@@ -275,7 +275,7 @@
             "cer": 0.2088,
             "openslr_wer": 0.4811,
             "openslr_cer": 0.4569,
-            "rtf": 0.3471
+            "rtf": 0.3747
         },
         {
             "model": "OpenAI whisper-tiny",
@@ -288,7 +288,7 @@
             "cer": 0.1385,
             "openslr_wer": 0.4157,
             "openslr_cer": 0.1835,
-            "rtf": 0.0325
+            "rtf": 0.0662
         },
         {
             "model": "Google gemma-4-E4B",
@@ -301,7 +301,7 @@
             "cer": 0.1964,
             "openslr_wer": 0.5669,
             "openslr_cer": 0.5164,
-            "rtf": 3.5222
+            "rtf": 0.6749
         }
     ]
 }
