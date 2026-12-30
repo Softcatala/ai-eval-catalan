@@ -1,9 +1,9 @@
 {
-  "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
   "runs": [
     {
       "model": "whisper-tiny",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 37.95,
@@ -14,6 +14,7 @@
     {
       "model": "whisper-base",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 57.27,
@@ -24,6 +25,7 @@
     {
       "model": "whisper-small",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 148.33,
@@ -34,6 +36,7 @@
     {
       "model": "whisper-medium",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 417.47,
@@ -44,6 +47,7 @@
     {
       "model": "whisper-large-v3",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 1118.16,
@@ -54,6 +58,7 @@
     {
       "model": "whisper-large-v3-turbo",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 292.78,
@@ -64,6 +69,7 @@
     {
       "model": "projecte-aina/whisper-large-v3-ca-3catparla",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 1137.42,
@@ -74,6 +80,7 @@
     {
       "model": "duhow/whisper-large-v3-turbo-cat",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 309.36,
@@ -84,6 +91,7 @@
     {
       "model": "LzByte/cohere-transcribe-2.0-ca-v2",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 124.92,
@@ -94,6 +102,7 @@
     {
       "model": "projecte-aina/stt_ca-es_conformer_transducer_large",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 19.07,
@@ -104,6 +113,7 @@
     {
       "model": "omniASR_CTC_300M",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 13.75,
@@ -114,6 +124,7 @@
     {
       "model": "omniASR_LLM_300M",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 739.69,
@@ -124,6 +135,7 @@
     {
       "model": "gemma-4-E4B",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 387.12,
@@ -134,6 +146,7 @@
     {
       "model": "gemma-4-E2B",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 214.9,
@@ -144,6 +157,7 @@
     {
       "model": "bloodbare/gemma-4-12B-it-ca",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 876.29,
@@ -154,6 +168,7 @@
     {
       "model": "omniASR_CTC_1B",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 29.05,
@@ -164,6 +179,7 @@
     {
       "model": "omniASR_CTC_3B",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 573.58,
       "inference_seconds": 76.56,

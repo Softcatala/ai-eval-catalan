@@ -30,11 +30,11 @@ Follow the LLM approach (`llm/benchmark.py` -> `llm/benchmark.json`):
 
 ```json
 {
-  "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
   "runs": [
     {
       "model": "whisper-small",
       "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
       "n": 50,
       "audio_seconds": 0.0,
       "inference_seconds": 0.0,

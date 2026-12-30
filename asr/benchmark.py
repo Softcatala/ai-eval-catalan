@@ -79,13 +79,14 @@ def measure(name: str, check: bool) -> None:
     data = (
         json.loads(OUTPUT.read_text(encoding="utf-8"))
         if OUTPUT.exists()
-        else {"hardware": hardware_string("cpu"), "runs": []}
+        else {"runs": []}
     )
     data["runs"] = [r for r in data["runs"] if r["model"] != name]
     data["runs"].append(
         {
             "model": name,
             "device": "cpu",
+            "hardware": hardware_string("cpu"),
             "n": len(times),
             "audio_seconds": round(sum(durations), 2),
             "inference_seconds": round(sum(times), 2),
