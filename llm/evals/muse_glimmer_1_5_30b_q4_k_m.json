@@ -1,0 +1,125 @@
+{
+  "model": "ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M",
+  "display_name": "muse-glimmer-1.5-30b",
+  "cloud": false,
+  "params_b": 30.0,
+  "memory_gb": 16.9,
+  "evaluated_at": "2026-12-22",
+  "benchmarks": {
+    "sts_ca": {
+      "pearson": 0.6921,
+      "n": 400
+    },
+    "casum": {
+      "rouge1": 0.5376,
+      "rouge2": 0.3455,
+      "rougeL": 0.4855,
+      "n": 400
+    },
+    "catcola": {
+      "mcc": 0.4261,
+      "accuracy": 0.735,
+      "invalid_rate": 0.0,
+      "coverage": 1.0,
+      "n": 400,
+      "n_valid": 400,
+      "n_invalid": 0
+    },
+    "club_qa": {
+      "exact_match_approx": 0.8025,
+      "token_f1": 0.7934,
+      "n": 400
+    },
+    "flores": {
+      "catalan_bench_flores_en-ca": {
+        "name": "catalan_bench_flores_en-ca",
+        "alias": "catalan_bench_flores_en-ca",
+        "sample_len": 400,
+        "n": 400,
+        "comet": 0.8809823037683964
+      },
+      "catalan_bench_flores_ca-en": {
+        "name": "catalan_bench_flores_ca-en",
+        "alias": "catalan_bench_flores_ca-en",
+        "sample_len": 400,
+        "n": 400,
+        "comet": 0.8926231467723846
+      },
+      "catalan_bench_flores_es-ca": {
+        "name": "catalan_bench_flores_es-ca",
+        "alias": "catalan_bench_flores_es-ca",
+        "sample_len": 400,
+        "n": 400,
+        "comet": 0.8651436531543731
+      },
+      "catalan_bench_flores_ca-es": {
+        "name": "catalan_bench_flores_ca-es",
+        "alias": "catalan_bench_flores_ca-es",
+        "sample_len": 400,
+        "n": 400,
+        "comet": 0.8642135007679462
+      }
+    },
+    "ifeval": {
+      "name": "ifeval_ca",
+      "alias": "ifeval_ca",
+      "sample_len": 400,
+      "prompt_level_strict_acc,none": 0.8675,
+      "prompt_level_strict_acc_stderr,none": 0.016972907056094867,
+      "inst_level_strict_acc,none": 0.9001663893510815,
+      "inst_level_strict_acc_stderr,none": "N/A",
+      "prompt_level_loose_acc,none": 0.8725,
+      "prompt_level_loose_acc_stderr,none": 0.016697496548208738,
+      "inst_level_loose_acc,none": 0.9034941763727121,
+      "inst_level_loose_acc_stderr,none": "N/A",
+      "n": 400,
+      "n_errors": 0,
+      "error_rate": 0.0
+    },
+    "catalan_drift": {
+      "name": "catalan_drift",
+      "alias": "Catalan Drift",
+      "sample_len": 60,
+      "drift_pass,none": 0.91,
+      "drift_pass_stderr,none": 0.016550318531021114,
+      "language_fail,none": 0.09,
+      "language_fail_stderr,none": 0.01655031853102112,
+      "api_or_empty_fail,none": 0.0,
+      "api_or_empty_fail_stderr,none": 0.0,
+      "catalan_token_ratio,none": 0.9408971198027569,
+      "catalan_token_ratio_stderr,none": "N/A",
+      "monolingual_pass,none": 1.0,
+      "monolingual_pass_stderr,none": 0.0,
+      "crosslingual_basic_pass,none": 0.95,
+      "crosslingual_basic_pass_stderr,none": 0.02837401532675119,
+      "multi_turn_pass,none": 0.85,
+      "multi_turn_pass_stderr,none": 0.046486739497974494,
+      "crosslingual_advanced_pass,none": 0.9833333333333333,
+      "crosslingual_advanced_pass_stderr,none": 0.01666666666666667,
+      "rag_context_pass,none": 0.7666666666666667,
+      "rag_context_pass_stderr,none": 0.05506373639622877,
+      "n": 300,
+      "n_errors": 0,
+      "error_rate": 0.0
+    }
+  },
+  "recovery_note": "Current results: IFEval and Mantinc completed with native Muse chat. STS-ca, CaSum, CatCoLA, CLUB and FLORES retain their previous results while native reruns are in progress. Original results and per-sample diagnostics are archived locally.",
+  "benchmark_runs": {
+    "ifeval": {
+      "adapter": "Muse native /chat/completions",
+      "reasoning_effort": "low",
+      "reasoning_format": "deepseek",
+      "max_tokens": 2048,
+      "completed_at": "2026-12-31T00:50:55+00:00",
+      "samples_path": "experiments/muse_native_full_20261229/ifeval_samples.json"
+    },
+    "catalan_drift": {
+      "adapter": "Muse native /chat/completions",
+      "reasoning_effort": "low",
+      "reasoning_format": "deepseek",
+      "max_tokens": 2048,
+      "completed_at": "2026-12-31T14:59:57+00:00",
+      "samples_path": "experiments/muse_native_full_20261229/catalan_drift_samples.json"
+    }
+  }
+}

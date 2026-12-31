@@ -130,6 +130,10 @@ reasoning_effort: none
 
 Cada benchmark pot sobreescriure `max_tokens`. Els adaptadors tradueixen aquesta configuració als camps i valors compatibles amb llama.cpp, OpenAI, OpenRouter o Gemini.
 
+Muse Glimmer usa per defecte el xat i la plantilla natius de llama.cpp, amb
+`reasoning_effort: low`, `reasoning_format: deepseek` i un mínim de 2048 tokens.
+Els benchmarks puntuen només el contingut final, separat del raonament.
+
 ### Execució (LLM)
 
 Executa les ordres `make` i `llama-server` des de l'arrel del repositori; les ordres Python, des de `llm/`. Pots passar opcions a `make llm-eval` amb `LLM_ARGS`.
