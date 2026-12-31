@@ -63,6 +63,43 @@ try:
 
     _api_error_tracker: dict[str, int] | None = None
 
+    class _MuseNativeChatCompletion(_lm_oai.LocalChatCompletion):
+        """Use native channel parsing and optionally record each generation."""
+
+        def __init__(self, *args, generation_log_path=None, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.generation_log_path = generation_log_path
+
+        def _create_payload(self, *args, **kwargs):
+            payload = super()._create_payload(*args, **kwargs)
+            payload.pop("max_gen_toks", None)
+            return payload
+
+        def model_call(self, messages, *args, **kwargs):
+            start = time.monotonic()
+            response = super().model_call(messages, *args, **kwargs)
+            if self.generation_log_path is not None:
+                path = Path(self.generation_log_path)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                record = {
+                    "elapsed_seconds": time.monotonic() - start,
+                    "messages": self.create_message(messages),
+                    "usage": response.get("usage"),
+                    "choices": [
+                        {
+                            "finish_reason": choice.get("finish_reason"),
+                            "content": choice.get("message", {}).get("content"),
+                            "reasoning_chars": len(
+                                choice.get("message", {}).get("reasoning_content") or ""
+                            ),
+                        }
+                        for choice in response.get("choices", [])
+                    ],
+                }
+                with path.open("a", encoding="utf-8") as handle:
+                    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+            return response
+
     def _resilient_model_call(original):
         def wrapped(self, messages, *args, **kwargs):
             attempts = max(1, getattr(self, "max_retries", 3))
@@ -415,7 +452,14 @@ def run_club_qa(model, n_samples: int = 100) -> dict:
             f"respon la pregunta. No expliquis res més.\n\n"
             f"Text: {context[:800]}\n\nPregunta: {question}\nResposta:"
         )
-        raw_pred = model.generate(prompt, max_new_tokens=64).strip()
+
+        def generate_answer():
+            answer = model.generate(prompt, max_new_tokens=64).strip()
+            if not answer:
+                raise RuntimeError("CLUB QA generation returned an empty response")
+            return answer
+
+        raw_pred = call_with_retries(generate_answer, f"CLUB QA sample {n + 1}")
         pred = raw_pred.lower()
         em = any(gold.strip().lower() in pred for gold in gold_answers)
         f1 = max(_token_f1(raw_pred, gold) for gold in gold_answers)
@@ -717,6 +761,16 @@ def run_flores(
         )
         lm_model_args = f"pretrained={model_name}{mistral_fix}"
 
+    if base_url and not openai_model and "muse-glimmer" in model_name.lower():
+        lm_model = _MuseNativeChatCompletion(
+            model=model_name,
+            base_url=f"{base_url.rstrip('/')}/chat/completions",
+            num_concurrent=1,
+            max_retries=3,
+            tokenized_requests=False,
+        )
+        lm_model_args = None
+
     gen_kwargs = lm_eval_params(2048, inference_provider, inference_model)
 
     flores_tasks = tasks or [
@@ -773,6 +827,7 @@ def run_ifeval(
     task: str | dict = "ifeval_ca",
     task_label: str = "IFEval-ca",
     include_path: Path | None = None,
+    samples_path: Path | None = None,
 ) -> dict:
     """
     Catalan IFEval — instruction-following evaluation via lm-evaluation-harness.
@@ -864,6 +919,22 @@ def run_ifeval(
         )
         lm_model_args = f"pretrained={model_name}{mistral_fix}"
 
+    if base_url and not openai_model and "muse-glimmer" in model_name.lower():
+        lm_model = _MuseNativeChatCompletion(
+            model=model_name,
+            base_url=f"{base_url.rstrip('/')}/chat/completions",
+            num_concurrent=1,
+            max_retries=3,
+            timeout=1800,
+            tokenized_requests=False,
+            generation_log_path=(
+                samples_path.with_suffix(".requests.jsonl")
+                if samples_path is not None
+                else None
+            ),
+        )
+        lm_model_args = None
+
     gen_kwargs = lm_eval_params(2048, inference_provider, inference_model)
 
     task_manager = None
@@ -884,7 +955,7 @@ def run_ifeval(
             num_fewshot=0,
             apply_chat_template=True,
             batch_size=1,
-            log_samples=False,
+            log_samples=samples_path is not None,
             limit=n_samples,
             confirm_run_unsafe_code=True,
             gen_kwargs=gen_kwargs,
@@ -901,6 +972,13 @@ def run_ifeval(
                 os.environ.pop("OPENAI_BASE_URL", None)
             else:
                 os.environ["OPENAI_BASE_URL"] = _orig_base_url
+
+    if samples_path is not None:
+        samples_path.parent.mkdir(parents=True, exist_ok=True)
+        samples_path.write_text(
+            json.dumps(results.get("samples", {}), ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
 
     score = results["results"].get(task_name, {})
     score["n"] = (

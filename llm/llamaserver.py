@@ -101,7 +101,5 @@ class LlamaServerModel:
         return data["choices"][0]["text"].strip()
 
     def generate(self, prompt: str, max_new_tokens: int | None = None) -> str:
-        if "muse-glimmer" in self.model_spec.lower():
-            return self._muse_completion(prompt, max_new_tokens)
         data = self._chat_completions(prompt, max_tokens=max_new_tokens)
         return data["choices"][0]["message"]["content"].strip()

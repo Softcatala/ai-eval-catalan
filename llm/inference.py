@@ -54,13 +54,12 @@ def inference_params(max_tokens=None, provider="llama", model_name=""):
         params["reasoning_effort"] = "none"
         params["chat_template_kwargs"] = {"enable_thinking": False}
         if "muse-glimmer" in model_name:
-            params["chat_template_kwargs"]["reasoning_strength"] = "low"
-            # Muse emits its final answer only after an internal reasoning
-            # segment.  Treating its control tokens as client-side stops cuts
-            # the response off between reasoning and final content.  Keep
-            # enough headroom for that segment and let llama.cpp parse the
-            # model's native stop tokens itself.
-            params["max_tokens"] = max(params["max_tokens"], 256)
+            # Muse's native template supports low, not none. Let llama.cpp
+            # separate reasoning from the final content that benchmarks score.
+            params["reasoning_effort"] = "low"
+            params["reasoning_format"] = "deepseek"
+            params.pop("chat_template_kwargs", None)
+            params["max_tokens"] = max(params["max_tokens"], 2048)
         elif "nemochonk" in model_name:
             # Its chat template only accepts low/high/max (no "none"), so use
             # the lowest effort and leave room for the reasoning segment.
