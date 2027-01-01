@@ -6,6 +6,7 @@ import platform
 import re
 import subprocess
 import unicodedata
+import warnings
 from pathlib import Path
 
 
@@ -27,6 +28,16 @@ def load_manifest(path: Path) -> dict:
         raise ValueError(f"manifest hash mismatch: {path}")
     if not data.get("records"):
         raise ValueError(f"manifest contains no records: {path}")
+    if data.get("dataset", {}).get("path") == "google/fleurs":
+        records = data["records"]
+        distinct = len({record["audio"] for record in records})
+        if distinct < len(records):
+            warnings.warn(
+                f"FLEURS manifest {path} has {len(records)} records but only "
+                f"{distinct} distinct audio paths. Repeated recordings affect scores. "
+                "Regenerate the dataset with unique filenames before comparing models.",
+                stacklevel=2,
+            )
     return {**data, "sha256": expected}
 
 
