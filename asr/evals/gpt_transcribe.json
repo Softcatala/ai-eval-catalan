@@ -4,11 +4,11 @@
   "memory_gb": null,
   "cloud": true,
   "hardware": null,
-  "evaluated_at": "2026-09-30T03:50:37+00:00",
+  "evaluated_at": "2027-01-01T10:35:23+00:00",
   "benchmarks": {
     "fleurs_ca": {
-      "wer": 0.0338,
-      "cer": 0.0161,
+      "wer": 0.0356,
+      "cer": 0.0171,
       "n": 400
     },
     "openslr69_ca": {
