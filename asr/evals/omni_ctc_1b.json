@@ -1,13 +1,13 @@
 {
   "model": "omniASR_CTC_1B",
-  "hardware": "Tesla T4 15360 MiB",
+  "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
   "params_b": 1.0,
   "memory_gb": 2.0,
-  "evaluated_at": "2026-09-13T05:42:06+00:00",
+  "evaluated_at": "2027-01-01T19:32:17+00:00",
   "benchmarks": {
     "fleurs_ca": {
-      "wer": 0.1116,
-      "cer": 0.0341,
+      "wer": 0.1137,
+      "cer": 0.0353,
       "n": 400
     },
     "openslr69_ca": {
