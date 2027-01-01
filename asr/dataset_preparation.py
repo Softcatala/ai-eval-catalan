@@ -49,7 +49,8 @@ def main():
         audio = sample["audio"]
         if audio["sampling_rate"] != 16000:
             raise ValueError("expected 16 kHz FLEURS audio")
-        filename = f"audio/{sample['id']}.wav"
+        # FLEURS ids identify sentences, which can have several recordings.
+        filename = f"audio/{Path(audio['path']).stem}.wav"
         sf.write(output / filename, np.asarray(audio["array"]), 16000, subtype="PCM_16")
         records.append(
             {
