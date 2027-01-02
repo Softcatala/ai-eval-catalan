@@ -27,7 +27,7 @@ from asr_eval_common import (
     hardware_string,
     load_manifest,
     normalize_text,
-    text_style,
+    punctuation_casing_shares,
 )
 from result_io import write_json
 from tqdm import tqdm
@@ -42,7 +42,7 @@ class EvalResult:
     cer: float
     total_time: float
     avg_rtf: float
-    style: dict[str, float]
+    punctuation_casing: dict[str, float]
 
 
 DEFAULT_MANIFEST = Path(__file__).parent / "benchmarks/fleurs_ca_test_400/manifest.json"
@@ -248,7 +248,7 @@ def evaluate_language(
         cer=char_error_rate,
         total_time=total_time,
         avg_rtf=avg_rtf,
-        style=text_style(raw_hypotheses),
+        punctuation_casing=punctuation_casing_shares(raw_hypotheses),
     )
 
     print(f"\nResults for {lang_config['name']}:")
@@ -352,7 +352,7 @@ def main():
             "wer": round(result.wer, 4),
             "cer": round(result.cer, 4),
             "n": result.num_samples + result.num_errors,
-            **(result.style if benchmark_key == "fleurs_ca" else {}),
+            **(result.punctuation_casing if benchmark_key == "fleurs_ca" else {}),
             **({"num_errors": result.num_errors} if result.num_errors else {}),
         }
 

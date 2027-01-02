@@ -30,13 +30,13 @@ COLUMN_LABELS = {
     "openslr_wer": "WER OpenSLR (%)",
     "openslr_cer": "CER OpenSLR (%)",
     "speed": "Velocitat (× temps real)",
-    "text_style": "Puntuació i majúscules",
+    "punctuation_casing": "Puntuació i majúscules",
 }
 
 METRICS = ["weighted_wer", "wer", "cer", "openslr_wer", "openslr_cer", "speed"]
 
 
-def style_label(fleurs: dict) -> str | None:
+def punctuation_casing_label(fleurs: dict) -> str | None:
     """Label from the shares the evaluators save for FLEURS."""
     if "punctuated" not in fleurs:
         return None
@@ -80,10 +80,10 @@ def load_results(results_dir: Path) -> list[dict]:
                     "rtf": rtfs.get(model),
                     "speed": 1 / rtfs[model] if rtfs.get(model) else None,
                     "n": fleurs.get("n"),
-                    # Temporary: our prompt told Google models not to punctuate.
-                    "text_style": "Sí"
-                    if VENDORS.get(model) == "Google"
-                    else style_label(fleurs),
+                    # Temporary: our prompt told Google and Gemma models not to punctuate.
+                    "punctuation_casing": "Sí"
+                    if VENDORS.get(model) == "Google" or "gemma" in model
+                    else punctuation_casing_label(fleurs),
                 }
             )
         except Exception:
@@ -143,7 +143,7 @@ def main():
 
     # ── JSON export ───────────────────────────────────────────────────────────
     json_text = {
-        k: COLUMN_LABELS.get(k, k) for k in ["model", "params_b", "memory_gb"] + METRICS + ["text_style"]
+        k: COLUMN_LABELS.get(k, k) for k in ["model", "params_b", "memory_gb"] + METRICS + ["punctuation_casing"]
     }
     json_metrics = {
         "wer": {
@@ -183,7 +183,7 @@ def main():
                 )
                 for k in METRICS
             },
-            "text_style": r["text_style"],
+            "punctuation_casing": r["punctuation_casing"],
         }
         for r in rows
     ]

@@ -15,7 +15,7 @@ def normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def text_style(texts: list[str]) -> dict[str, float]:
+def punctuation_casing_shares(texts: list[str]) -> dict[str, float]:
     """Share of raw transcripts starting with a capital and ending with punctuation."""
     texts = [t.strip().rstrip("\"'»”’) ") for t in texts]
     texts = [t for t in texts if any(c.isalpha() for c in t)]
