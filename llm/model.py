@@ -945,6 +945,28 @@ def run_catalan_drift(
 # ──────────────────────────────────────────────────────────────────────────────
 
 
+def _merge_results(existing: dict, results: dict) -> dict:
+    """Merge newly run benchmark results into an existing result document."""
+    merged = dict(existing)
+    benchmarks = dict(existing.get("benchmarks", {}))
+    for name, value in results.get("benchmarks", {}).items():
+        existing_value = benchmarks.get(name)
+        if (
+            name == "flores"
+            and isinstance(existing_value, dict)
+            and "error" not in existing_value
+            and isinstance(value, dict)
+            and "error" not in value
+        ):
+            benchmarks[name] = {**existing_value, **value}
+        else:
+            benchmarks[name] = value
+    merged["benchmarks"] = benchmarks
+    if "flores_comet_checkpoint" in results:
+        merged["flores_comet_checkpoint"] = results["flores_comet_checkpoint"]
+    return merged
+
+
 def main():
     parser = argparse.ArgumentParser(description="Catalan LLM evaluation pipeline")
     parser.add_argument(
@@ -1136,15 +1158,25 @@ def main():
 
         if "flores" in to_run:
             try:
-                results["benchmarks"]["flores"] = run_flores(
+                flores_results = run_flores(
                     lm_eval_model_name,
                     tasks=args.flores_tasks,
                     **lm_eval_kwargs,
                 )
-                results["flores_comet_checkpoint"] = COMET_CHECKPOINT
             except Exception as e:
                 print(f"[warn] FLORES failed: {e}")
-                results["benchmarks"]["flores"] = {"error": str(e)}
+                flores_results = {"error": str(e)}
+            if args.flores_tasks and "error" in flores_results:
+                flores_results = {
+                    task: {"error": flores_results["error"]}
+                    for task in args.flores_tasks
+                }
+            results["benchmarks"]["flores"] = flores_results
+            if any(
+                isinstance(score, dict) and score.get("comet") is not None
+                for score in flores_results.values()
+            ):
+                results["flores_comet_checkpoint"] = COMET_CHECKPOINT
 
         if "ifeval" in to_run:
             try:
@@ -1218,8 +1250,7 @@ def main():
     if args.merge_output and output_path.exists():
         with output_path.open(encoding="utf-8") as f:
             existing = json.load(f)
-        existing.setdefault("benchmarks", {}).update(results["benchmarks"])
-        results = existing
+        results = _merge_results(existing, results)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
 
