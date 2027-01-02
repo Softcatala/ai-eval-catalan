@@ -24,15 +24,15 @@ COLUMN_LABELS = {
     "model": "Model",
     "params_b": "Paràmetres (B)",
     "memory_gb": "Memòria (GB)",
-    "weighted_wer": "WER combinat",
-    "wer": "WER Fleurs",
-    "cer": "CER Fleurs",
-    "openslr_wer": "WER OpenSLR",
-    "openslr_cer": "CER OpenSLR",
-    "rtf": "RTF",
+    "weighted_wer": "WER combinat (%)",
+    "wer": "WER Fleurs (%)",
+    "cer": "CER Fleurs (%)",
+    "openslr_wer": "WER OpenSLR (%)",
+    "openslr_cer": "CER OpenSLR (%)",
+    "speed": "Velocitat (× temps real)",
 }
 
-METRICS = ["weighted_wer", "wer", "cer", "openslr_wer", "openslr_cer", "rtf"]
+METRICS = ["weighted_wer", "wer", "cer", "openslr_wer", "openslr_cer", "speed"]
 
 
 def load_results(results_dir: Path) -> list[dict]:
@@ -65,6 +65,7 @@ def load_results(results_dir: Path) -> list[dict]:
                     "openslr_wer": openslr_wer,
                     "openslr_cer": openslr.get("cer"),
                     "rtf": rtfs.get(model),
+                    "speed": 1 / rtfs[model] if rtfs.get(model) else None,
                     "n": fleurs.get("n"),
                 }
             )
@@ -133,10 +134,16 @@ def main():
             "subtitle": "10% habilitat d'un humà",
             "label": "10% habilitat d'un humà",
             "caption": 'Línia discontínua al 10% ≈ "habilitat d\'un humà"',
-            "success": {"max": 0.1, "color": "#388e3c"},
-            "warning": {"max": 0.2, "color": "#f9a825"},
+            "success": {"max": 10, "color": "#388e3c"},
+            "warning": {"max": 20, "color": "#f9a825"},
             "error": {"color": "#c62828"},
-        }
+        },
+        "speed": {
+            "direction": "higher_is_better",
+            "caption": "30× vol dir que transcriu 30 minuts d'àudio en 1 minut. "
+            "Per sota d'1× és més lent que el temps real. "
+            "Mesurat en CPU (AMD Ryzen AI Max+ PRO 395).",
+        },
     }
     json_rows = [
         {
@@ -149,7 +156,16 @@ def main():
             "memory_gb": (
                 round(r["memory_gb"], 1) if r.get("memory_gb") is not None else None
             ),
-            **{k: round(r[k], 4) if r.get(k) is not None else None for k in METRICS},
+            **{
+                k: (
+                    None
+                    if r.get(k) is None
+                    else round(r[k], 1)
+                    if k == "speed"
+                    else round(r[k] * 100, 2)
+                )
+                for k in METRICS
+            },
         }
         for r in rows
     ]
