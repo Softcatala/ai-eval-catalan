@@ -17,6 +17,7 @@ dependencies = [
     "accelerate>=1.13.0",
     "openai",
     "google-genai",
+    "tinyasr==0.3.0; python_version >= '3.12'",
 ]
 
 [dependency-groups]

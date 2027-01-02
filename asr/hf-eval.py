@@ -103,8 +103,17 @@ NEMO_MODELS = [
     "projecte-aina/stt_ca-es_conformer_transducer_large",
 ]
 
+TINYASR_MODELS = [
+    "softcatala/tinyasr-ca",
+]
+
 ALL_MODELS = (
-    OMNILINGUAL_MODELS + WHISPER_MODELS + GEMMA_MODELS + COHERE_MODELS + NEMO_MODELS
+    OMNILINGUAL_MODELS
+    + WHISPER_MODELS
+    + GEMMA_MODELS
+    + COHERE_MODELS
+    + NEMO_MODELS
+    + TINYASR_MODELS
 )
 
 
@@ -221,6 +230,24 @@ class NemoWrapper:
             os.unlink(tmp_path)
 
 
+class TinyASRWrapper:
+    def __init__(self, model_name: str, device: str):
+        from huggingface_hub import hf_hub_download
+        from tinyasr import Model
+
+        if device != "cpu":
+            raise ValueError("TinyASR only runs on CPU")
+        pack = hf_hub_download(model_name, "models/ca.tzf.gz")
+        self.model = Model(pack, threads=torch.get_num_threads())
+
+    def transcribe(self, waveform: torch.Tensor, sample_rate: int, lang: str) -> str:
+        import tempfile
+
+        with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
+            sf.write(tmp.name, waveform.numpy(), sample_rate)
+            return self.model.transcribe(tmp.name, language="ca").text
+
+
 class Gemma4Wrapper:
     MAX_AUDIO_DURATION = 30.0
 
@@ -313,6 +340,9 @@ def load_model(model_name: str, device: str) -> ASRModel:
     elif model_name in NEMO_MODELS:
         print(f"Loading NeMo model: {model_name}")
         return NemoWrapper(model_name, device)
+    elif model_name in TINYASR_MODELS:
+        print(f"Loading TinyASR model: {model_name}")
+        return TinyASRWrapper(model_name, device)
     else:
         raise ValueError(f"Unknown model: {model_name}. Available: {ALL_MODELS}")
 
@@ -500,6 +530,9 @@ def main():
             print(f"  - {m}")
         print("\nNeMo:")
         for m in NEMO_MODELS:
+            print(f"  - {m}")
+        print("\nTinyASR (CPU):")
+        for m in TINYASR_MODELS:
             print(f"  - {m}")
         return
 

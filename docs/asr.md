@@ -40,6 +40,12 @@ uv run python hf-eval.py duhow/whisper-large-v3-turbo-cat --device cuda --output
 uv run python hf-eval.py projecte-aina/stt_ca-es_conformer_transducer_large --device cuda --output evals/projecte_aina_stt_ca_es_conformer_transducer_large.json
 ```
 
+TinyASR només funciona en CPU i requereix Python 3.12 o superior:
+
+```bash
+uv run python hf-eval.py softcatala/tinyasr-ca --params-b 0.06 --memory-gb 0.03 --output evals/softcatala_tinyasr_ca.json
+```
+
 **Avaluar un model d'API:**
 
 ```bash

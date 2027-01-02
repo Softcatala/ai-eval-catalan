@@ -143,7 +143,8 @@ def main():
 
     # ── JSON export ───────────────────────────────────────────────────────────
     json_text = {
-        k: COLUMN_LABELS.get(k, k) for k in ["model", "params_b", "memory_gb"] + METRICS + ["punctuation_casing"]
+        k: COLUMN_LABELS.get(k, k)
+        for k in ["model", "params_b", "memory_gb"] + METRICS + ["punctuation_casing"]
     }
     json_metrics = {
         "wer": {

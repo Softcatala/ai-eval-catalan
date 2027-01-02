@@ -186,6 +186,17 @@
       "rtf": 0.1335,
       "rtf_first_20": 0.1162,
       "timestamp": "2026-12-30T16:05:33+00:00"
+    },
+    {
+      "model": "softcatala/tinyasr-ca",
+      "device": "cpu",
+      "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+      "n": 50,
+      "audio_seconds": 571.12,
+      "inference_seconds": 6.86,
+      "rtf": 0.012,
+      "rtf_first_20": 0.0132,
+      "timestamp": "2027-01-02T09:20:41+00:00"
     }
   ]
 }
