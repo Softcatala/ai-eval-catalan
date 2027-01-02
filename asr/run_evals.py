@@ -80,6 +80,13 @@ MODELS = [
         "output": "evals/projecte_aina_stt_ca_es_conformer_transducer_large.json",
     },
     {
+        "label": "softcatala/tinyasr-ca",
+        "vendor": "Softcatalà",
+        "args": ["softcatala/tinyasr-ca"],
+        "output": "evals/softcatala_tinyasr_ca.json",
+        "cpu_only": True,
+    },
+    {
         "label": "omniASR_CTC_300M",
         "vendor": "Meta",
         "args": ["omniASR_CTC_300M"],
@@ -196,7 +203,7 @@ def run_model(model, device, benchmark, gpu_id=None):
     env = os.environ.copy()
 
     if script == "hf-eval.py":
-        cmd += ["--device", device]
+        cmd += ["--device", "cpu" if model.get("cpu_only") else device]
         if gpu_id is not None:
             env["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
 

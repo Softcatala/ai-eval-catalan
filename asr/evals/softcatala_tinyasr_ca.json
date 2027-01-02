@@ -1,0 +1,21 @@
+{
+  "model": "softcatala/tinyasr-ca",
+  "params_b": 0.06,
+  "memory_gb": 0.03,
+  "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+  "evaluated_at": "2027-01-02T07:54:51+00:00",
+  "benchmarks": {
+    "fleurs_ca": {
+      "wer": 0.0953,
+      "cer": 0.0455,
+      "n": 400,
+      "capitalized": 1.0,
+      "punctuated": 0.9975
+    },
+    "openslr69_ca": {
+      "wer": 0.126,
+      "cer": 0.0408,
+      "n": 400
+    }
+  }
+}
