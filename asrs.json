@@ -8,7 +8,8 @@
         "cer": "CER Fleurs (%)",
         "openslr_wer": "WER OpenSLR (%)",
         "openslr_cer": "CER OpenSLR (%)",
-        "speed": "Velocitat (× temps real)"
+        "speed": "Velocitat (× temps real)",
+        "punctuation_casing": "Puntuació i majúscules"
     },
     "metrics": {
         "wer": {
@@ -45,7 +46,8 @@
             "cer": 2.22,
             "openslr_wer": 3.88,
             "openslr_cer": 2.68,
-            "speed": null
+            "speed": null,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "(*) OpenAI gpt-transcribe",
@@ -58,7 +60,8 @@
             "cer": 1.71,
             "openslr_wer": 5.06,
             "openslr_cer": 1.88,
-            "speed": null
+            "speed": null,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "(*) Google gemini-3.8-flash",
@@ -71,7 +74,8 @@
             "cer": 2.22,
             "openslr_wer": 5.71,
             "openslr_cer": 3.55,
-            "speed": null
+            "speed": null,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "cohere-transcribe-2.0-ca-v2",
@@ -84,7 +88,8 @@
             "cer": 1.27,
             "openslr_wer": 6.8,
             "openslr_cer": 3.79,
-            "speed": 4.6
+            "speed": 4.6,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "BSC stt_ca-es_conformer_transducer_large",
@@ -97,7 +102,8 @@
             "cer": 3.24,
             "openslr_wer": 5.06,
             "openslr_cer": 1.81,
-            "speed": 30.1
+            "speed": 30.1,
+            "punctuation_casing": "No"
         },
         {
             "model": "BSC whisper-large-v3-ca-3catparla",
@@ -110,7 +116,8 @@
             "cer": 3.49,
             "openslr_wer": 5.67,
             "openslr_cer": 1.9,
-            "speed": 0.5
+            "speed": 0.5,
+            "punctuation_casing": "No"
         },
         {
             "model": "(*) Google gemini-3.1-pro-preview",
@@ -123,7 +130,8 @@
             "cer": 3.52,
             "openslr_wer": 6.7,
             "openslr_cer": 4.22,
-            "speed": null
+            "speed": null,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "OpenAI whisper-large-v3-turbo",
@@ -136,7 +144,8 @@
             "cer": 1.75,
             "openslr_wer": 7.52,
             "openslr_cer": 2.85,
-            "speed": 2.0
+            "speed": 2.0,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "OpenAI whisper-large-v3",
@@ -149,10 +158,11 @@
             "cer": 1.72,
             "openslr_wer": 8.58,
             "openslr_cer": 3.6,
-            "speed": 0.5
+            "speed": 0.5,
+            "punctuation_casing": "Sí"
         },
         {
-            "model": "BSC whisper-large-v3-turbo-cat",
+            "model": "whisper-large-v3-turbo-cat",
             "repo_url": "https://huggingface.co/duhow/whisper-large-v3-turbo-cat",
             "cloud": false,
             "params_b": 0.8,
@@ -162,7 +172,8 @@
             "cer": 9.55,
             "openslr_wer": 4.8,
             "openslr_cer": 1.7,
-            "speed": 1.9
+            "speed": 1.9,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "bloodbare gemma-4-12B-it-ca",
@@ -175,7 +186,8 @@
             "cer": 3.99,
             "openslr_wer": 7.22,
             "openslr_cer": 2.29,
-            "speed": 0.7
+            "speed": 0.7,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "OpenAI whisper-medium",
@@ -188,7 +200,8 @@
             "cer": 2.52,
             "openslr_wer": 10.72,
             "openslr_cer": 4.25,
-            "speed": 1.4
+            "speed": 1.4,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "Meta omniASR_CTC_3B",
@@ -201,7 +214,8 @@
             "cer": 2.85,
             "openslr_wer": 12.34,
             "openslr_cer": 3.57,
-            "speed": 7.5
+            "speed": 7.5,
+            "punctuation_casing": "No"
         },
         {
             "model": "Meta omniASR_LLM_300M",
@@ -214,7 +228,8 @@
             "cer": 3.69,
             "openslr_wer": 12.56,
             "openslr_cer": 3.88,
-            "speed": 0.8
+            "speed": 0.8,
+            "punctuation_casing": "No"
         },
         {
             "model": "Meta omniASR_CTC_1B",
@@ -227,7 +242,8 @@
             "cer": 3.53,
             "openslr_wer": 15.02,
             "openslr_cer": 4.19,
-            "speed": 19.7
+            "speed": 19.7,
+            "punctuation_casing": "No"
         },
         {
             "model": "OpenAI whisper-small",
@@ -240,7 +256,8 @@
             "cer": 4.23,
             "openslr_wer": 16.79,
             "openslr_cer": 6.26,
-            "speed": 3.9
+            "speed": 3.9,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "Meta omniASR_CTC_300M",
@@ -253,7 +270,8 @@
             "cer": 5.47,
             "openslr_wer": 24.88,
             "openslr_cer": 6.65,
-            "speed": 41.7
+            "speed": 41.7,
+            "punctuation_casing": "No"
         },
         {
             "model": "OpenAI whisper-base",
@@ -266,7 +284,8 @@
             "cer": 8.45,
             "openslr_wer": 30.85,
             "openslr_cer": 12.14,
-            "speed": 10.0
+            "speed": 10.0,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "Google gemma-4-E2B",
@@ -279,7 +298,8 @@
             "cer": 4.81,
             "openslr_wer": 48.11,
             "openslr_cer": 45.69,
-            "speed": 2.7
+            "speed": 2.7,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "Google gemma-4-E4B",
@@ -292,7 +312,8 @@
             "cer": 3.72,
             "openslr_wer": 56.69,
             "openslr_cer": 51.64,
-            "speed": 1.5
+            "speed": 1.5,
+            "punctuation_casing": "Sí"
         },
         {
             "model": "OpenAI whisper-tiny",
@@ -305,7 +326,8 @@
             "cer": 15.25,
             "openslr_wer": 41.57,
             "openslr_cer": 18.35,
-            "speed": 15.1
+            "speed": 15.1,
+            "punctuation_casing": "Sí"
         }
     ]
 }
