@@ -76,6 +76,7 @@ MODELS = [
     },
     {
         "label": "projecte-aina/stt_ca-es_conformer_transducer_large",
+        "vendor": "BSC",
         "args": ["projecte-aina/stt_ca-es_conformer_transducer_large"],
         "output": "evals/projecte_aina_stt_ca_es_conformer_transducer_large.json",
     },
