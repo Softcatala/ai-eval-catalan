@@ -14,7 +14,7 @@ from pathlib import Path
 from jinja2 import Environment
 
 from asr.result_io import load_rtfs
-from asr.run_evals import with_vendor
+from asr.run_evals import VENDORS, with_vendor
 from eval_common.model_urls import repo_url
 
 SCRIPT_DIR = Path(__file__).parent
@@ -80,7 +80,10 @@ def load_results(results_dir: Path) -> list[dict]:
                     "rtf": rtfs.get(model),
                     "speed": 1 / rtfs[model] if rtfs.get(model) else None,
                     "n": fleurs.get("n"),
-                    "text_style": style_label(fleurs),
+                    # Temporary: our prompt told Google models not to punctuate.
+                    "text_style": "Sí"
+                    if VENDORS.get(model) == "Google"
+                    else style_label(fleurs),
                 }
             )
         except Exception:
