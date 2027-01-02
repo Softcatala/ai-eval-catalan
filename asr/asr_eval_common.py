@@ -15,6 +15,20 @@ def normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def punctuation_casing_shares(texts: list[str]) -> dict[str, float]:
+    """Share of raw transcripts starting with a capital and ending with punctuation."""
+    texts = [t.strip().rstrip("\"'»”’) ") for t in texts]
+    texts = [t for t in texts if any(c.isalpha() for c in t)]
+    if not texts:
+        return {}
+    capitalized = sum(next(c for c in t if c.isalpha()).isupper() for t in texts)
+    punctuated = sum(t.endswith((".", "?", "!", "…")) for t in texts)
+    return {
+        "capitalized": round(capitalized / len(texts), 4),
+        "punctuated": round(punctuated / len(texts), 4),
+    }
+
+
 def load_manifest(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     expected = data.pop("sha256", None)

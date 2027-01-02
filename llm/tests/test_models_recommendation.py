@@ -413,7 +413,7 @@ def test_asr_cli_json_output(tmp_path):
     [
         (
             "duhow/whisper-large-v3-turbo-cat",
-            "BSC whisper-large-v3-turbo-cat",
+            "whisper-large-v3-turbo-cat",
             "duhow/whisper-large-v3-turbo-cat",
         ),
         ("whisper-base", "OpenAI whisper-base", "openai/whisper-base"),

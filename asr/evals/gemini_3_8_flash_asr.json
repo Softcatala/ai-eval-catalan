@@ -7,7 +7,9 @@
     "fleurs_ca": {
       "wer": 0.0393,
       "cer": 0.0222,
-      "n": 400
+      "n": 400,
+      "capitalized": 0.9474,
+      "punctuated": 0.0526
     },
     "openslr69_ca": {
       "wer": 0.0571,

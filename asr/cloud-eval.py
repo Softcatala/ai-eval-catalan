@@ -23,7 +23,12 @@ import soundfile as sf
 import torch
 import torchaudio
 from jiwer import wer, cer
-from asr_eval_common import hardware_string, load_manifest, normalize_text
+from asr_eval_common import (
+    hardware_string,
+    load_manifest,
+    normalize_text,
+    punctuation_casing_shares,
+)
 from result_io import write_json
 from tqdm import tqdm
 
@@ -37,6 +42,7 @@ class EvalResult:
     cer: float
     total_time: float
     avg_rtf: float
+    punctuation_casing: dict[str, float]
 
 
 DEFAULT_MANIFEST = Path(__file__).parent / "benchmarks/fleurs_ca_test_400/manifest.json"
@@ -176,6 +182,7 @@ def evaluate_language(
 
     references = []
     hypotheses = []
+    raw_hypotheses = []
     rtfs = []
     skipped = 0
     processed = 0
@@ -207,6 +214,7 @@ def evaluate_language(
                     rtf = (inference_end - inference_start) / duration
                     rtfs.append(rtf)
 
+                raw_hypotheses.append(hypothesis)
                 ref_normalized = normalize_text(record["reference"])
                 hyp_normalized = normalize_text(hypothesis)
 
@@ -240,6 +248,7 @@ def evaluate_language(
         cer=char_error_rate,
         total_time=total_time,
         avg_rtf=avg_rtf,
+        punctuation_casing=punctuation_casing_shares(raw_hypotheses),
     )
 
     print(f"\nResults for {lang_config['name']}:")
@@ -343,6 +352,7 @@ def main():
             "wer": round(result.wer, 4),
             "cer": round(result.cer, 4),
             "n": result.num_samples + result.num_errors,
+            **(result.punctuation_casing if benchmark_key == "fleurs_ca" else {}),
             **({"num_errors": result.num_errors} if result.num_errors else {}),
         }
 

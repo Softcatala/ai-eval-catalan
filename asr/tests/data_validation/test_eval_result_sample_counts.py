@@ -57,3 +57,18 @@ class EvalResultSampleCountsTest(unittest.TestCase):
             incomplete,
             "Incomplete OpenSLR-69 evaluations:\n" + "\n".join(incomplete),
         )
+
+    def test_fleurs_results_have_punctuation_and_capitalisation(self):
+        invalid = []
+        for path in sorted(RESULTS_DIR.glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            fleurs = data.get("benchmarks", {}).get("fleurs_ca", {})
+            for field in ("capitalized", "punctuated"):
+                value = fleurs.get(field)
+                if not isinstance(value, (int, float)) or not 0 <= value <= 1:
+                    invalid.append(f"{path.name}: fleurs_ca {field}={value}")
+
+        self.assertFalse(
+            invalid,
+            "Missing or invalid punctuation fields:\n" + "\n".join(invalid),
+        )
