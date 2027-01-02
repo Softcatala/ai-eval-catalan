@@ -65,7 +65,6 @@ MODELS = [
     },
     {
         "label": "duhow/whisper-large-v3-turbo-cat",
-        "vendor": "duhow",
         "args": ["duhow/whisper-large-v3-turbo-cat"],
         "output": "evals/duhow_whisper_large_v3_turbo_cat.json",
     },
