@@ -24,11 +24,11 @@ COLUMN_LABELS = {
     "model": "Model",
     "params_b": "Paràmetres (B)",
     "memory_gb": "Memòria (GB)",
-    "weighted_wer": "WER combinat",
-    "wer": "WER Fleurs",
-    "cer": "CER Fleurs",
-    "openslr_wer": "WER OpenSLR",
-    "openslr_cer": "CER OpenSLR",
+    "weighted_wer": "WER combinat (%)",
+    "wer": "WER Fleurs (%)",
+    "cer": "CER Fleurs (%)",
+    "openslr_wer": "WER OpenSLR (%)",
+    "openslr_cer": "CER OpenSLR (%)",
     "rtf": "RTF",
 }
 
@@ -133,8 +133,8 @@ def main():
             "subtitle": "10% habilitat d'un humà",
             "label": "10% habilitat d'un humà",
             "caption": 'Línia discontínua al 10% ≈ "habilitat d\'un humà"',
-            "success": {"max": 0.1, "color": "#388e3c"},
-            "warning": {"max": 0.2, "color": "#f9a825"},
+            "success": {"max": 10, "color": "#388e3c"},
+            "warning": {"max": 20, "color": "#f9a825"},
             "error": {"color": "#c62828"},
         }
     }
@@ -149,7 +149,16 @@ def main():
             "memory_gb": (
                 round(r["memory_gb"], 1) if r.get("memory_gb") is not None else None
             ),
-            **{k: round(r[k], 4) if r.get(k) is not None else None for k in METRICS},
+            **{
+                k: (
+                    None
+                    if r.get(k) is None
+                    else round(r[k], 4)
+                    if k == "rtf"
+                    else round(r[k] * 100, 2)
+                )
+                for k in METRICS
+            },
         }
         for r in rows
     ]
