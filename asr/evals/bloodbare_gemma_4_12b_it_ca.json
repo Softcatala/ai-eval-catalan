@@ -3,11 +3,11 @@
   "params_b": 12.0,
   "memory_gb": 23.9,
   "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
-  "evaluated_at": "2026-12-29T19:08:34+00:00",
+  "evaluated_at": "2027-01-02T08:41:22+00:00",
   "benchmarks": {
     "fleurs_ca": {
-      "wer": 0.0993,
-      "cer": 0.0376,
+      "wer": 0.1033,
+      "cer": 0.0399,
       "n": 400
     },
     "openslr69_ca": {

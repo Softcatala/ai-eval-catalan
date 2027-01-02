@@ -1,13 +1,13 @@
 {
   "model": "omniASR_LLM_300M",
-  "hardware": "Tesla T4 15360 MiB",
+  "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
   "params_b": 1.6,
   "memory_gb": 3.26,
-  "evaluated_at": "2026-09-13T06:16:41+00:00",
+  "evaluated_at": "2027-01-02T02:04:37+00:00",
   "benchmarks": {
     "fleurs_ca": {
-      "wer": 0.1068,
-      "cer": 0.0353,
+      "wer": 0.1085,
+      "cer": 0.0369,
       "n": 400
     },
     "openslr69_ca": {

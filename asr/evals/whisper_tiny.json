@@ -1,13 +1,13 @@
 {
   "model": "whisper-tiny",
-  "hardware": "Tesla T4 15360 MiB",
+  "hardware": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
   "params_b": 0.039,
   "memory_gb": 0.08,
-  "evaluated_at": "2026-09-12T16:55:38+00:00",
+  "evaluated_at": "2027-01-01T10:56:53+00:00",
   "benchmarks": {
     "fleurs_ca": {
-      "wer": 0.3806,
-      "cer": 0.1385,
+      "wer": 0.3881,
+      "cer": 0.1525,
       "n": 400
     },
     "openslr69_ca": {
