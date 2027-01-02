@@ -3,12 +3,12 @@
         "model": "Model",
         "params_b": "Paràmetres (B)",
         "memory_gb": "Memòria (GB)",
-        "weighted_wer": "WER combinat",
-        "wer": "WER Fleurs",
-        "cer": "CER Fleurs",
-        "openslr_wer": "WER OpenSLR",
-        "openslr_cer": "CER OpenSLR",
-        "rtf": "RTF"
+        "weighted_wer": "WER combinat (%)",
+        "wer": "WER Fleurs (%)",
+        "cer": "CER Fleurs (%)",
+        "openslr_wer": "WER OpenSLR (%)",
+        "openslr_cer": "CER OpenSLR (%)",
+        "speed": "Velocitat (× temps real)"
     },
     "metrics": {
         "wer": {
@@ -17,16 +17,20 @@
             "label": "10% habilitat d'un humà",
             "caption": "Línia discontínua al 10% ≈ \"habilitat d'un humà\"",
             "success": {
-                "max": 0.1,
+                "max": 10,
                 "color": "#388e3c"
             },
             "warning": {
-                "max": 0.2,
+                "max": 20,
                 "color": "#f9a825"
             },
             "error": {
                 "color": "#c62828"
             }
+        },
+        "speed": {
+            "direction": "higher_is_better",
+            "caption": "30× vol dir que transcriu 30 minuts d'àudio en 1 minut. Per sota d'1× és més lent que el temps real. Mesurat en CPU (AMD Ryzen AI Max+ PRO 395)."
         }
     },
     "data": [
@@ -36,12 +40,12 @@
             "cloud": true,
             "params_b": null,
             "memory_gb": null,
-            "weighted_wer": 0.033,
-            "wer": 0.0271,
-            "cer": 0.0145,
-            "openslr_wer": 0.0388,
-            "openslr_cer": 0.0268,
-            "rtf": null
+            "weighted_wer": 3.29,
+            "wer": 2.71,
+            "cer": 1.45,
+            "openslr_wer": 3.88,
+            "openslr_cer": 2.68,
+            "speed": null
         },
         {
             "model": "(*) OpenAI gpt-transcribe",
@@ -49,12 +53,12 @@
             "cloud": true,
             "params_b": null,
             "memory_gb": null,
-            "weighted_wer": 0.0422,
-            "wer": 0.0338,
-            "cer": 0.0161,
-            "openslr_wer": 0.0506,
-            "openslr_cer": 0.0188,
-            "rtf": null
+            "weighted_wer": 4.22,
+            "wer": 3.38,
+            "cer": 1.61,
+            "openslr_wer": 5.06,
+            "openslr_cer": 1.88,
+            "speed": null
         },
         {
             "model": "(*) Google gemini-3.8-flash",
@@ -62,12 +66,12 @@
             "cloud": true,
             "params_b": null,
             "memory_gb": null,
-            "weighted_wer": 0.0457,
-            "wer": 0.0343,
-            "cer": 0.0192,
-            "openslr_wer": 0.0571,
-            "openslr_cer": 0.0355,
-            "rtf": null
+            "weighted_wer": 4.57,
+            "wer": 3.43,
+            "cer": 1.92,
+            "openslr_wer": 5.71,
+            "openslr_cer": 3.55,
+            "speed": null
         },
         {
             "model": "cohere-transcribe-2.0-ca-v2",
@@ -75,25 +79,25 @@
             "cloud": false,
             "params_b": 2.1,
             "memory_gb": 4.3,
-            "weighted_wer": 0.0513,
-            "wer": 0.0346,
-            "cer": 0.0128,
-            "openslr_wer": 0.068,
-            "openslr_cer": 0.0379,
-            "rtf": 0.2178
+            "weighted_wer": 5.13,
+            "wer": 3.46,
+            "cer": 1.28,
+            "openslr_wer": 6.8,
+            "openslr_cer": 3.79,
+            "speed": 4.6
         },
         {
-            "model": "stt_ca-es_conformer_transducer_large",
+            "model": "BSC stt_ca-es_conformer_transducer_large",
             "repo_url": "https://huggingface.co/projecte-aina/stt_ca-es_conformer_transducer_large",
             "cloud": false,
             "params_b": 0.1,
             "memory_gb": null,
-            "weighted_wer": 0.0517,
-            "wer": 0.0529,
-            "cer": 0.0309,
-            "openslr_wer": 0.0506,
-            "openslr_cer": 0.0181,
-            "rtf": 0.0332
+            "weighted_wer": 5.17,
+            "wer": 5.29,
+            "cer": 3.09,
+            "openslr_wer": 5.06,
+            "openslr_cer": 1.81,
+            "speed": 30.1
         },
         {
             "model": "(*) Google gemini-3.1-pro-preview",
@@ -101,12 +105,12 @@
             "cloud": true,
             "params_b": null,
             "memory_gb": null,
-            "weighted_wer": 0.0563,
-            "wer": 0.0456,
-            "cer": 0.027,
-            "openslr_wer": 0.067,
-            "openslr_cer": 0.0422,
-            "rtf": null
+            "weighted_wer": 5.63,
+            "wer": 4.56,
+            "cer": 2.7,
+            "openslr_wer": 6.7,
+            "openslr_cer": 4.22,
+            "speed": null
         },
         {
             "model": "BSC whisper-large-v3-ca-3catparla",
@@ -114,12 +118,12 @@
             "cloud": false,
             "params_b": 1.6,
             "memory_gb": 3.1,
-            "weighted_wer": 0.0593,
-            "wer": 0.0619,
-            "cer": 0.0339,
-            "openslr_wer": 0.0567,
-            "openslr_cer": 0.019,
-            "rtf": 1.983
+            "weighted_wer": 5.93,
+            "wer": 6.19,
+            "cer": 3.39,
+            "openslr_wer": 5.67,
+            "openslr_cer": 1.9,
+            "speed": 0.5
         },
         {
             "model": "OpenAI whisper-large-v3-turbo",
@@ -127,12 +131,12 @@
             "cloud": false,
             "params_b": 0.8,
             "memory_gb": 1.6,
-            "weighted_wer": 0.0629,
-            "wer": 0.0505,
-            "cer": 0.0173,
-            "openslr_wer": 0.0752,
-            "openslr_cer": 0.0285,
-            "rtf": 0.5104
+            "weighted_wer": 6.29,
+            "wer": 5.05,
+            "cer": 1.73,
+            "openslr_wer": 7.52,
+            "openslr_cer": 2.85,
+            "speed": 2.0
         },
         {
             "model": "OpenAI whisper-large-v3",
@@ -140,12 +144,12 @@
             "cloud": false,
             "params_b": 1.6,
             "memory_gb": 3.1,
-            "weighted_wer": 0.067,
-            "wer": 0.0482,
-            "cer": 0.0171,
-            "openslr_wer": 0.0858,
-            "openslr_cer": 0.036,
-            "rtf": 1.9494
+            "weighted_wer": 6.7,
+            "wer": 4.82,
+            "cer": 1.71,
+            "openslr_wer": 8.58,
+            "openslr_cer": 3.6,
+            "speed": 0.5
         },
         {
             "model": "BSC whisper-large-v3-turbo-cat",
@@ -153,12 +157,12 @@
             "cloud": false,
             "params_b": 0.8,
             "memory_gb": 1.6,
-            "weighted_wer": 0.0731,
-            "wer": 0.0983,
-            "cer": 0.0715,
-            "openslr_wer": 0.048,
-            "openslr_cer": 0.017,
-            "rtf": 0.5393
+            "weighted_wer": 7.31,
+            "wer": 9.83,
+            "cer": 7.15,
+            "openslr_wer": 4.8,
+            "openslr_cer": 1.7,
+            "speed": 1.9
         },
         {
             "model": "bloodbare gemma-4-12B-it-ca",
@@ -166,12 +170,12 @@
             "cloud": false,
             "params_b": 12.0,
             "memory_gb": 23.9,
-            "weighted_wer": 0.0857,
-            "wer": 0.0993,
-            "cer": 0.0376,
-            "openslr_wer": 0.0722,
-            "openslr_cer": 0.0229,
-            "rtf": 1.5277
+            "weighted_wer": 8.57,
+            "wer": 9.93,
+            "cer": 3.76,
+            "openslr_wer": 7.22,
+            "openslr_cer": 2.29,
+            "speed": 0.7
         },
         {
             "model": "OpenAI whisper-medium",
@@ -179,12 +183,12 @@
             "cloud": false,
             "params_b": 0.8,
             "memory_gb": 1.5,
-            "weighted_wer": 0.0906,
-            "wer": 0.074,
-            "cer": 0.0244,
-            "openslr_wer": 0.1072,
-            "openslr_cer": 0.0425,
-            "rtf": 0.7278
+            "weighted_wer": 9.06,
+            "wer": 7.4,
+            "cer": 2.44,
+            "openslr_wer": 10.72,
+            "openslr_cer": 4.25,
+            "speed": 1.4
         },
         {
             "model": "Meta omniASR_CTC_3B",
@@ -192,12 +196,12 @@
             "cloud": false,
             "params_b": 3.0,
             "memory_gb": 6.0,
-            "weighted_wer": 0.1089,
-            "wer": 0.0944,
-            "cer": 0.028,
-            "openslr_wer": 0.1234,
-            "openslr_cer": 0.0357,
-            "rtf": 0.1335
+            "weighted_wer": 10.89,
+            "wer": 9.44,
+            "cer": 2.8,
+            "openslr_wer": 12.34,
+            "openslr_cer": 3.57,
+            "speed": 7.5
         },
         {
             "model": "Meta omniASR_LLM_300M",
@@ -205,12 +209,12 @@
             "cloud": false,
             "params_b": 1.6,
             "memory_gb": 3.3,
-            "weighted_wer": 0.1162,
-            "wer": 0.1068,
-            "cer": 0.0353,
-            "openslr_wer": 0.1256,
-            "openslr_cer": 0.0388,
-            "rtf": 1.2896
+            "weighted_wer": 11.62,
+            "wer": 10.68,
+            "cer": 3.53,
+            "openslr_wer": 12.56,
+            "openslr_cer": 3.88,
+            "speed": 0.8
         },
         {
             "model": "Meta omniASR_CTC_1B",
@@ -218,12 +222,12 @@
             "cloud": false,
             "params_b": 1.0,
             "memory_gb": 2.0,
-            "weighted_wer": 0.1309,
-            "wer": 0.1116,
-            "cer": 0.0341,
-            "openslr_wer": 0.1502,
-            "openslr_cer": 0.0419,
-            "rtf": 0.0507
+            "weighted_wer": 13.09,
+            "wer": 11.16,
+            "cer": 3.41,
+            "openslr_wer": 15.02,
+            "openslr_cer": 4.19,
+            "speed": 19.7
         },
         {
             "model": "OpenAI whisper-small",
@@ -231,12 +235,12 @@
             "cloud": false,
             "params_b": 0.2,
             "memory_gb": 0.5,
-            "weighted_wer": 0.1467,
-            "wer": 0.1255,
-            "cer": 0.0403,
-            "openslr_wer": 0.1679,
-            "openslr_cer": 0.0626,
-            "rtf": 0.2586
+            "weighted_wer": 14.67,
+            "wer": 12.55,
+            "cer": 4.03,
+            "openslr_wer": 16.79,
+            "openslr_cer": 6.26,
+            "speed": 3.9
         },
         {
             "model": "Meta omniASR_CTC_300M",
@@ -244,12 +248,12 @@
             "cloud": false,
             "params_b": 0.3,
             "memory_gb": 0.6,
-            "weighted_wer": 0.2249,
-            "wer": 0.2011,
-            "cer": 0.0537,
-            "openslr_wer": 0.2488,
-            "openslr_cer": 0.0665,
-            "rtf": 0.024
+            "weighted_wer": 22.49,
+            "wer": 20.11,
+            "cer": 5.37,
+            "openslr_wer": 24.88,
+            "openslr_cer": 6.65,
+            "speed": 41.7
         },
         {
             "model": "OpenAI whisper-base",
@@ -257,12 +261,12 @@
             "cloud": false,
             "params_b": 0.1,
             "memory_gb": 0.1,
-            "weighted_wer": 0.2793,
-            "wer": 0.2501,
-            "cer": 0.0823,
-            "openslr_wer": 0.3085,
-            "openslr_cer": 0.1214,
-            "rtf": 0.0998
+            "weighted_wer": 27.93,
+            "wer": 25.01,
+            "cer": 8.23,
+            "openslr_wer": 30.85,
+            "openslr_cer": 12.14,
+            "speed": 10.0
         },
         {
             "model": "Google gemma-4-E2B",
@@ -270,12 +274,12 @@
             "cloud": false,
             "params_b": 2.3,
             "memory_gb": 4.6,
-            "weighted_wer": 0.3761,
-            "wer": 0.2711,
-            "cer": 0.2088,
-            "openslr_wer": 0.4811,
-            "openslr_cer": 0.4569,
-            "rtf": 0.3747
+            "weighted_wer": 37.61,
+            "wer": 27.11,
+            "cer": 20.88,
+            "openslr_wer": 48.11,
+            "openslr_cer": 45.69,
+            "speed": 2.7
         },
         {
             "model": "OpenAI whisper-tiny",
@@ -283,12 +287,12 @@
             "cloud": false,
             "params_b": 0.0,
             "memory_gb": 0.1,
-            "weighted_wer": 0.3982,
-            "wer": 0.3806,
-            "cer": 0.1385,
-            "openslr_wer": 0.4157,
-            "openslr_cer": 0.1835,
-            "rtf": 0.0662
+            "weighted_wer": 39.81,
+            "wer": 38.06,
+            "cer": 13.85,
+            "openslr_wer": 41.57,
+            "openslr_cer": 18.35,
+            "speed": 15.1
         },
         {
             "model": "Google gemma-4-E4B",
@@ -296,12 +300,12 @@
             "cloud": false,
             "params_b": 4.5,
             "memory_gb": 9,
-            "weighted_wer": 0.3986,
-            "wer": 0.2304,
-            "cer": 0.1964,
-            "openslr_wer": 0.5669,
-            "openslr_cer": 0.5164,
-            "rtf": 0.6749
+            "weighted_wer": 39.86,
+            "wer": 23.04,
+            "cer": 19.64,
+            "openslr_wer": 56.69,
+            "openslr_cer": 51.64,
+            "speed": 1.5
         }
     ]
 }

@@ -12,7 +12,7 @@
     },
     {
       "priority": "Precisió i velocitat",
-      "recommended": "stt_ca-es_conformer_transducer_large",
+      "recommended": "BSC stt_ca-es_conformer_transducer_large",
       "description": "Model amb qualitat 5,2% WER i 556,0% més ràpid que el primer"
     }
   ]
